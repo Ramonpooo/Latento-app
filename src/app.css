@@ -1,0 +1,49 @@
+/* Tokens de Latento (mismos que sitio-web/assets/style.css).
+   Estilo provisional minimalista: se sustituirá con el material visual del equipo. */
+:root {
+  --fondo: #fbf8f3;
+  --superficie: #ffffff;
+  --texto: #2b2a33;
+  --texto-suave: #5f5d6b;
+  --borde: #e6e0d6;
+  --acento: #2f7d76;
+  --acento-claro: #e5f2f0;
+  --azul: #3d6fb6;
+  --morado: #7a5bb5;
+  --naranja: #b8643a;
+
+  --titulos: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radio: 14px;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #1b1a20;
+    --superficie: #25242c;
+    --texto: #ecebf0;
+    --texto-suave: #b3b1bf;
+    --borde: #3a3843;
+    --acento: #5fbfb5;
+    --acento-claro: #213834;
+    --azul: #7fa6e0;
+    --morado: #a98be0;
+    --naranja: #e39a73;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, select { font: inherit; color: inherit; }
+
+h1, h2, h3 { font-family: var(--titulos); font-weight: 600; }
