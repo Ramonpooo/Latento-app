@@ -14,12 +14,27 @@ npm run check    # verificación de tipos
 
 ## Estructura
 
+- `src/App.svelte` — navegación por hash: `#/` menú, `#/respiracion`, `#/ejercicio/<id>`
+- `src/lib/ejercicios.ts` — **catálogo del menú**: nombre, número, imagen y si está disponible.
+  Para añadir o quitar un ejercicio, editar solo esta lista.
+- `src/lib/menu/Menu.svelte` — menú: Laterespiración destacada arriba + cuadrícula de ejercicios
+- `src/lib/pantallas/` — `EnConstruccion.svelte` (ejercicios aún no programados), `Volver.svelte`
+- `src/lib/lectura/` — 00 · Lectura, en dos modos (mismo componente, prop `modo`)
+  - `PantallaLectura.svelte`: ajustes → lectura en pantalla negra, una línea → cuestionario → resultado.
+    `modo="fijo"` (Lectura): la línea cambia sola a intervalos regulares (50–1000 ppm).
+    `modo="libre"` (Lectura a tu ritmo): el lector pasa de línea con clic / espacio; se mide su velocidad.
+  - `motor.ts`: límites (1–10 palabras por línea, 50–1000 ppm), intervalo por línea, tamaño de letra fijo
+  - `SelectorTexto.svelte`: elegir dificultad (1–4) × longitud (1–4)
+  - `Cuestionario.svelte`: una pregunta por pantalla, opciones mezcladas en cada intento, corrección al final
+  - `textos/`: **banco de 16 textos inventados** (`d<dificultad>-l<longitud>.ts`), 10 preguntas cada uno.
+    Criterios de dificultad y longitudes objetivo en `textos/index.ts`.
 - `src/lib/respiracion/` — Laterespiración
+  - `PantallaRespiracion.svelte`: pantalla actual (prototipo para comparar estilos)
   - `patrones.ts`: patrones (4·6, 5·5, suspiro cíclico) y cálculo del llenado en el tiempo
   - `sonido.ts`: tono suave opcional que sigue la respiración
   - `estilos/`: Burbuja, Loto, Ondas (SVG; reciben solo `v` = llenado 0..1 y `t`)
   - `Respiracion.svelte`: figura + indicación de fase
-- `src/App.svelte` — prototipo actual: comparar estilos de respiración
+- Imágenes de los ejercicios: ponerlas en `public/` y escribir la ruta en `imagen` dentro de `ejercicios.ts`
 
 Estado, decisiones y pendientes de desarrollo: [`NOTAS-DESARROLLO.md`](NOTAS-DESARROLLO.md).
 
