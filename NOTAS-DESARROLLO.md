@@ -20,6 +20,8 @@ Estado al **6 de diciembre de 2026**. Para retomar el trabajo en la próxima ses
 
 ## Lo que existe
 
+- **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.
+
 - `src/lib/respiracion/`: motor de patrones, sonido y estilos (Burbuja, Loto, Ondas), y el componente `Respiracion.svelte`.
 - **Menú de ejercicios** (6 dic): Laterespiración en un rectángulo grande arriba ("Te sugerimos empezar aquí"),
   debajo cuadros con espacio para imagen (vacío por ahora). Los ejercicios no programados llevan a "en construcción".
@@ -50,6 +52,4 @@ sin proponer diseños propios salvo que se le pregunte.
 - (Aparcado) Estructura de la sesión: meteo personal → respiración → ejercicios → bisagra → cierre
   (solo idea general, sin cerrar).
 - Persistencia local de resultados y exportación.
-- Repositorio Git y despliegue en GitHub Pages.
-- Abrir la app: hace falta `npm run dev` (abrir `index.html` con doble clic da una página en blanco).
-  Opción pendiente: compilar en un solo archivo HTML para que funcione con doble clic.
+- Enlazar la app desde el sitio de Latento (y la app al sitio).
