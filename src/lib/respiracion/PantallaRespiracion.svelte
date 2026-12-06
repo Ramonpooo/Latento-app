@@ -92,6 +92,12 @@
     <Volver />
     <p class="marca">0 · Laterespiración</p>
     <h1>Laterespiración</h1>
+    <p class="descripcion">
+      Un ejercicio para entrenar la atención a través de la respiración. Primero lleva la atención
+      a la sensación que genera el aire que entra y sale por tus fosas nasales. Manteniendo esa atención,
+      harás diez respiraciones siguiendo el icono de ondas con los ojos abiertos, y otras diez con los ojos
+      cerrados, con la guía de un sonido suave. Mantente atento y tranquilo, disfrútalo.
+    </p>
     <p class="sub">Unos {minutos(duracionTotal)} minutos · {RESPIRACIONES} respiraciones con los ojos abiertos y {RESPIRACIONES} con los ojos cerrados</p>
 
     <div class="vista-previa"><Ondas v={llenadoLibre(reloj, respiracion)} t={reloj} /></div>
@@ -178,6 +184,7 @@
   main { max-width: 620px; margin: 0 auto; padding: clamp(1.2rem, 4vw, 3rem) 1.2rem 4rem; }
   .marca { margin: 1.5rem 0 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
   h1 { margin: 0.3rem 0; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+  .descripcion { margin: 0.6rem 0 0.8rem; line-height: 1.6; }
   .sub { margin: 0; color: var(--texto-suave); }
 
   .vista-previa { width: min(260px, 60vw); aspect-ratio: 1; margin: 1.5rem auto 1rem; }
@@ -216,8 +223,8 @@
   .der { right: 0.8rem; }
 
   .palabra {
-    margin: 0 0 -0.6rem; min-height: 1.6em; color: var(--azul);
-    font-family: var(--titulos); font-size: clamp(1.15rem, 3.2vw, 1.5rem); letter-spacing: 0.02em;
+    margin: 0 0 -0.4rem; min-height: 1.25em; color: var(--azul); line-height: 1.2;
+    font-family: var(--titulos); font-size: clamp(2.2rem, min(8vw, 7vh), 4rem); letter-spacing: 0.01em;
   }
   .palabra span { display: inline-block; animation: aparecer 1.6s ease-out; }
   .ondas { width: min(360px, 70vw, 45vh); aspect-ratio: 1; opacity: 0; transition: opacity 2.5s ease; }
