@@ -90,7 +90,7 @@
 {#if fase === 'ajustes'}
   <main>
     <Volver />
-    <p class="marca">0 · Laterespiración</p>
+    <p class="marca">Latento · Entrenamiento</p>
     <h1>Laterespiración</h1>
     <p class="descripcion">
       Un ejercicio para entrenar la atención a través de la respiración. Primero lleva la atención

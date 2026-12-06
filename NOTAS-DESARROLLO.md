@@ -37,6 +37,9 @@ Estado al **6 de diciembre de 2026**. Para retomar el trabajo en la próxima ses
   Su texto de prueba (el faro) es ahora el d1-l2 del banco. **Más adelante**: calcular el nivel lector y sugerir una velocidad/complejidad cómoda y otra retadora.
 - **00 · Lectura a tu ritmo** (6 dic, especificación de Ramón): gemelo del anterior; el lector pasa a la línea
   siguiente con un clic (o espacio). Mismas preguntas. Se mide su velocidad real en ppm.
+- **Imágenes del menú** (6 dic): Laterespiración = ondas animadas; Lectura (los dos modos) = foto de Ramón
+  (`public/imagenes/lectura.jpg`, reducida desde `TDCCP/Media/EntrenamientoLectura.png`); Latención dividida,
+  sostenida, focalizada y alternante = iconos de atención propios de Latento (los mismos de la ficha del sitio).
 - **Banco de textos** (6 dic, luz verde de Ramón para que Claude los escriba): 16 historias inventadas,
   4 dificultades × 4 longitudes (≈200/400/600/1000 palabras), 10 preguntas cada una. Las preguntas de los
   niveles 3–4 incluyen causa e inferencia. Las opciones se mezclan en cada intento.
@@ -51,7 +54,7 @@ sin proponer diseños propios salvo que se le pregunte.
 ## Pendiente
 
 - Especificaciones de los ejercicios (las dará Ramón).
-- Imágenes de cada ejercicio (espacio ya reservado en el menú).
+- Imágenes para Movimiento consciente y Cognición y matemáticas (los demás ya tienen).
 - Laterespiración: guardar la respuesta de la escala 1–5 (necesita persistencia local); sonidos de Laila.
 - Lectura: textos del banco aprobados por Ramón (6 dic). Siguiente: calcular el nivel lector y sugerir
   velocidad/complejidad cómoda y retadora (necesita guardar resultados).

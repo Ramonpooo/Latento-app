@@ -29,7 +29,7 @@
   let p = $derived(preguntas[i])
 </script>
 
-<p class="marca">00 · Lectura · Preguntas</p>
+<p class="marca">Lectura · Preguntas</p>
 <p class="progreso">Pregunta {i + 1} de {preguntas.length}</p>
 <div class="barra"><div style:width="{(100 * i) / preguntas.length}%"></div></div>
 

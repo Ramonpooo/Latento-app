@@ -1,6 +1,17 @@
 <script lang="ts">
   // Menú de ejercicios: Laterespiración destacada arriba y una cuadrícula de cuadros debajo.
+  import { onDestroy } from 'svelte'
   import { RESPIRACION, EJERCICIOS, type Ejercicio } from '../ejercicios'
+  import Ondas from '../respiracion/Ondas.svelte'
+  import { llenadoLibre } from '../respiracion/guion'
+
+  // Las ondas del rectángulo de Laterespiración respiran despacio (una respiración cada 10 s).
+  let reloj = $state(0)
+  let raf = requestAnimationFrame(function bucle(ahora) {
+    reloj = ahora / 1000
+    raf = requestAnimationFrame(bucle)
+  })
+  onDestroy(() => cancelAnimationFrame(raf))
 
   const enlace = (e: Ejercicio) => (e.id === RESPIRACION.id ? '#/respiracion' : `#/ejercicio/${e.id}`)
 </script>
@@ -12,8 +23,8 @@
   </header>
 
   <a class="destacado" href={enlace(RESPIRACION)}>
-    <div class="imagen">
-      {#if RESPIRACION.imagen}<img src={RESPIRACION.imagen} alt="" />{/if}
+    <div class="imagen ondas">
+      <div class="ondas-figura"><Ondas v={llenadoLibre(reloj, 10)} t={reloj} /></div>
     </div>
     <div class="texto">
       <p class="sugerencia">Te sugerimos empezar aquí</p>
@@ -30,7 +41,6 @@
             {#if e.imagen}<img src={e.imagen} alt="" />{/if}
           </div>
           <span class="nombre">
-            {#if e.numero}<small>{e.numero}</small>{/if}
             {e.nombre}
           </span>
         </a>
@@ -61,6 +71,8 @@
     margin-bottom: 2rem; transition: transform 0.2s, box-shadow 0.2s;
   }
   .destacado .imagen { aspect-ratio: 4 / 3; }
+  .imagen.ondas { background: color-mix(in srgb, var(--azul) 12%, var(--superficie)); }
+  .ondas-figura { height: 96%; aspect-ratio: 1; }
   .sugerencia { margin: 0; font-size: 0.9rem; color: var(--acento); }
   .destacado h2 { margin: 0.2rem 0 0.8rem; font-size: clamp(1.6rem, 4vw, 2.2rem); }
   .ir {
@@ -79,7 +91,6 @@
   }
   .cuadro .imagen { aspect-ratio: 1; }
   .nombre { font-size: 0.95rem; line-height: 1.3; padding: 0 0.2rem 0.2rem; }
-  .nombre small { display: block; color: var(--texto-suave); font-size: 0.75rem; }
 
   .destacado:hover, .cuadro:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgb(0 0 0 / 0.07); }
   .destacado:focus-visible, .cuadro:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }

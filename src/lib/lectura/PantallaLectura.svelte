@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Ejercicio 00 · Lectura, en dos modos:
+  // Ejercicio de Lectura, en dos modos:
   //  - 'fijo':  la línea cambia sola a intervalos regulares (velocidad elegida en ppm).
   //  - 'libre': el lector pasa a la línea siguiente con un clic; la velocidad la marca él.
   // Ajustes → lectura en pantalla negra, una línea → cuestionario → resultado.
@@ -142,7 +142,7 @@
 {#if fase === 'ajustes'}
   <main class="claro">
     <Volver />
-    <p class="marca">00 · {titulo}</p>
+    <p class="marca">{titulo}</p>
     <h1>{texto.titulo}</h1>
     <p class="sub">
       {palabras.length} palabras{modo === 'fijo' ? ` · unos ${mmss((palabras.length * 60) / ppm)} a esta velocidad` : ''}
@@ -198,7 +198,7 @@
 {:else}
   <main class="claro">
     <Volver />
-    <p class="marca">00 · {titulo} · Resultado</p>
+    <p class="marca">{titulo} · Resultado</p>
     <h1>{aciertos} / {texto.preguntas.length}</h1>
     <p class="sub">respuestas correctas · {Math.round((100 * aciertos) / texto.preguntas.length)} % de comprensión</p>
 
