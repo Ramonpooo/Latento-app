@@ -47,7 +47,7 @@ sin proponer diseños propios salvo que se le pregunte.
 - Especificaciones de los ejercicios (las dará Ramón).
 - Imágenes de cada ejercicio (espacio ya reservado en el menú).
 - Desarrollar a fondo Laterespiración.
-- Lectura: revisar los textos del banco con Ramón; después, calcular el nivel lector y sugerir
+- Lectura: textos del banco aprobados por Ramón (6 dic). Siguiente: calcular el nivel lector y sugerir
   velocidad/complejidad cómoda y retadora (necesita guardar resultados).
 - (Aparcado) Estructura de la sesión: meteo personal → respiración → ejercicios → bisagra → cierre
   (solo idea general, sin cerrar).
