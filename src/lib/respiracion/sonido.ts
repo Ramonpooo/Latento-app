@@ -1,14 +1,16 @@
-// Sonido opcional de la respiración: un tono muy suave cuya altura y volumen
-// siguen el llenado (sube al inhalar, baja al exhalar). Pensado para poder cerrar los ojos.
-// Provisional: más adelante se podrá sustituir por sonidos creados por Laila.
+// Sonido de Laterespiración (provisional: más adelante se podrá sustituir por sonidos creados por Laila).
+//  - Tono muy suave cuya altura y volumen siguen el llenado (sube al inhalar, baja al exhalar):
+//    guía la respiración con los ojos cerrados.
+//  - Campanita: avisa de que terminaron las respiraciones con los ojos cerrados.
 
-export class TonoRespiracion {
+export class SonidoRespiracion {
   private ctx: AudioContext | null = null
   private osc: OscillatorNode | null = null
   private osc2: OscillatorNode | null = null
   private gain: GainNode | null = null
 
-  iniciar() {
+  /** Llamar desde un clic: el navegador solo deja empezar el audio tras un gesto del usuario. */
+  preparar() {
     if (this.ctx) return
     this.ctx = new AudioContext()
     this.gain = this.ctx.createGain()
@@ -31,8 +33,8 @@ export class TonoRespiracion {
     this.osc2.start()
   }
 
-  /** v: llenado 0..1 */
-  actualizar(v: number) {
+  /** Tono que sigue la respiración. v: llenado 0..1 */
+  tono(v: number) {
     if (!this.ctx || !this.osc || !this.osc2 || !this.gain) return
     const t = this.ctx.currentTime
     const f = 174 + 88 * v // de Fa3 a ~La3
@@ -41,11 +43,35 @@ export class TonoRespiracion {
     this.gain.gain.setTargetAtTime(0.025 + 0.045 * v, t, 0.1)
   }
 
-  detener() {
+  silenciar() {
     if (!this.ctx || !this.gain) return
+    this.gain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.15)
+  }
+
+  /** Campanita suave: dos parciales que se apagan despacio. */
+  campana() {
+    if (!this.ctx) return
     const ctx = this.ctx
-    this.gain.gain.setTargetAtTime(0, ctx.currentTime, 0.15)
-    setTimeout(() => ctx.close(), 800)
+    const t = ctx.currentTime
+    for (const [f, vol] of [[784, 0.12], [1976, 0.04], [2637, 0.02]] as const) {
+      const o = ctx.createOscillator()
+      const g = ctx.createGain()
+      o.type = 'sine'
+      o.frequency.value = f
+      g.gain.setValueAtTime(0, t)
+      g.gain.linearRampToValueAtTime(vol, t + 0.01)
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 4)
+      o.connect(g).connect(ctx.destination)
+      o.start(t)
+      o.stop(t + 4.1)
+    }
+  }
+
+  cerrar() {
+    if (!this.ctx) return
+    const ctx = this.ctx
+    this.silenciar()
+    setTimeout(() => ctx.close(), 5000) // deja sonar la campana si acaba de empezar
     this.ctx = this.osc = this.osc2 = this.gain = null
   }
 }

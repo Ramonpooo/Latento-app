@@ -1,209 +1,257 @@
 <script lang="ts">
-  // Prototipo de Laterespiración: comparar estilos visuales y patrones.
-  import Respiracion, { ESTILOS, type EstiloId } from './Respiracion.svelte'
-  import { PATRONES, estadoEn, duracionCiclo } from './patrones'
-  import { TonoRespiracion } from './sonido'
+  // Laterespiración guiada: ajustes → guion (pasos 1–11, ver guion.ts) → pregunta (12) → ¿otra vez? (13)
   import { onDestroy } from 'svelte'
   import Volver from '../pantallas/Volver.svelte'
+  import Ondas from './Ondas.svelte'
+  import { SonidoRespiracion } from './sonido'
+  import {
+    RESPIRACIONES, PALABRAS, RITMO_LENTO, RITMO_RAPIDO, RITMO_INICIAL, crearGuion, momentoEn, llenadoLibre,
+  } from './guion'
 
-  let estilo: EstiloId = $state('burbuja')
-  let comparar = $state(true)
-  let patronId = $state('4-6')
-  let minutos = $state(2)
-  let conSonido = $state(false)
+  type Fase = 'ajustes' | 'guiada' | 'pregunta' | 'otra'
 
-  let activo = $state(false)
-  let terminado = $state(false)
-  let t = $state(0)          // segundos de respiración guiada
-  let tLibre = $state(0)     // reloj continuo para la deriva suave de las formas
+  let fase: Fase = $state('ajustes')
+  // El control va de lento (izquierda) a rápido (derecha); guardamos los segundos por respiración.
+  let velocidad = $state(RITMO_LENTO + RITMO_RAPIDO - RITMO_INICIAL)
+  let respiracion = $derived(RITMO_LENTO + RITMO_RAPIDO - velocidad)
 
-  let patron = $derived(PATRONES.find((p) => p.id === patronId)!)
-  let estado = $derived(estadoEn(patron, t))
-  let duracionObjetivo = $derived(
-    Math.ceil((minutos * 60) / duracionCiclo(patron)) * duracionCiclo(patron),
-  )
-  let restanteTotal = $derived(Math.max(0, duracionObjetivo - t))
+  let guion = $derived(crearGuion(respiracion))
+  let duracionTotal = $derived(guion.reduce((s, p) => s + p.dur, 0))
 
-  const tono = new TonoRespiracion()
-  let inicio = 0
-  let raf = 0
+  let t = $state(0)          // segundos de guion transcurridos (sin pausas)
+  let reloj = $state(0)      // reloj continuo: deriva suave de las ondas
+  let pausa = $state(false)
+  let respuesta: number | null = $state(null)
 
+  let momento = $derived(momentoEn(guion, t))
+  let paso = $derived(momento.paso)
+
+  const sonido = new SonidoRespiracion()
+  let ultimoIndice = -1
+
+  // ── Reloj ──────────────────────────────────────────────
+  let anterior = performance.now()
+  let raf = requestAnimationFrame(bucle)
   function bucle(ahora: number) {
-    tLibre = ahora / 1000
-    if (activo) {
-      t = (ahora - inicio) / 1000
-      if (conSonido) tono.actualizar(estado.v)
-      // Termina al completar el último ciclo entero.
-      if (t >= duracionObjetivo) detener(true)
+    const dt = Math.min((ahora - anterior) / 1000, 0.25)
+    anterior = ahora
+    reloj += dt
+    if (fase === 'guiada' && !pausa) {
+      t += dt
+      const m = momentoEn(guion, t)
+      if (m.indice !== ultimoIndice) {
+        ultimoIndice = m.indice
+        if (m.paso?.alEmpezar === 'campana') sonido.campana()
+      }
+      if (m.paso?.sonido) sonido.tono(m.v)
+      else sonido.silenciar()
+      if (!m.paso) {
+        sonido.silenciar()
+        fase = 'pregunta'
+      }
     }
     raf = requestAnimationFrame(bucle)
   }
-  raf = requestAnimationFrame(bucle)
-  onDestroy(() => { cancelAnimationFrame(raf); tono.detener() })
+  onDestroy(() => { cancelAnimationFrame(raf); sonido.cerrar() })
 
   function comenzar() {
-    terminado = false
+    sonido.preparar() // dentro del clic, para que el navegador permita el sonido después
     t = 0
-    inicio = performance.now()
-    activo = true
-    if (conSonido) tono.iniciar()
+    ultimoIndice = -1
+    pausa = false
+    respuesta = null
+    fase = 'guiada'
   }
 
-  function detener(fin = false) {
-    activo = false
-    terminado = fin
-    tono.detener()
+  function alternarPausa() {
+    pausa = !pausa
+    if (pausa) sonido.silenciar()
   }
 
-  $effect(() => {
-    if (!activo) return
-    if (conSonido) tono.iniciar()
-    else tono.detener()
-  })
+  function responder(n: number) {
+    respuesta = n
+    fase = 'otra'
+  }
 
-  const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+  function tecla(e: KeyboardEvent) {
+    if (fase === 'guiada' && (e.key === ' ' || e.key === 'Escape')) { e.preventDefault(); alternarPausa() }
+  }
+  function visibilidad() {
+    if (document.hidden && fase === 'guiada' && !pausa) alternarPausa()
+  }
+
+  const minutos = (s: number) => Math.round(s / 60)
+  const ESCALA = [1, 2, 3, 4, 5]
 </script>
 
-<main>
-  <div class="volver"><Volver /></div>
-  <header>
-    <p class="marca">Latento · Entrenamiento</p>
+<svelte:window onkeydown={tecla} />
+<svelte:document onvisibilitychange={visibilidad} />
+
+{#if fase === 'ajustes'}
+  <main>
+    <Volver />
+    <p class="marca">0 · Laterespiración</p>
     <h1>Laterespiración</h1>
-    <p class="sub">Prototipo de estilos. Elige la forma que te acompañe mejor.</p>
-  </header>
+    <p class="sub">Unos {minutos(duracionTotal)} minutos · {RESPIRACIONES} respiraciones con los ojos abiertos y {RESPIRACIONES} con los ojos cerrados</p>
 
-  <section class="escenario" class:trio={comparar}>
-    {#if comparar}
-      {#each ESTILOS as e}
-        <button class="opcion" class:elegido={estilo === e.id} onclick={() => (estilo = e.id)}
-                aria-pressed={estilo === e.id}>
-          <Respiracion estilo={e.id} {estado} t={tLibre} {activo} mostrarTexto={false} />
-          <span>{e.nombre}</span>
-        </button>
-      {/each}
-    {:else}
-      <div class="solo"><Respiracion {estilo} {estado} t={tLibre} {activo} /></div>
-    {/if}
-  </section>
+    <div class="vista-previa"><Ondas v={llenadoLibre(reloj, respiracion)} t={reloj} /></div>
 
-  {#if comparar}
-    <p class="fase-trio" aria-live="polite">
-      {#if activo}{estado.fase.tipo === 'exhala' ? 'Exhala' : estado.fase.tipo === 'inhala-mas' ? 'Un poco más' : 'Inhala'}
-        <small>{Math.ceil(estado.restante)}</small>
-      {:else if terminado}Listo. ¿Cómo te sientes?
-      {:else}<span class="tenue">Cuando quieras</span>{/if}
+    <label class="ritmo">
+      <span>Respira a tu ritmo, cómodo. Elige el ritmo de tu respiración.</span>
+      <input type="range" min={RITMO_RAPIDO} max={RITMO_LENTO} step="1" bind:value={velocidad} />
+      <span class="extremos"><small>Más lento</small><small>Más rápido</small></span>
+    </label>
+
+    <button class="principal" onclick={comenzar}>Comenzar</button>
+    <p class="nota">
+      En la segunda parte cerrarás los ojos: un sonido suave te guiará. Sube un poco el volumen.<br />
+      <kbd>espacio</kbd> pausa.
     </p>
-  {/if}
+  </main>
 
-  <div class="accion">
-    {#if activo}
-      <button class="principal" onclick={() => detener()}>Detener</button>
-      <span class="reloj">{mmss(restanteTotal)}</span>
-    {:else}
-      <button class="principal" onclick={comenzar}>{terminado ? 'Otra vez' : 'Comenzar'}</button>
+{:else if fase === 'guiada'}
+  <div class="sesion" class:cerrados={paso?.ojos === 'cerrados'}>
+    <button class="esquina izq" onclick={() => { sonido.silenciar(); fase = 'ajustes' }}>← Salir</button>
+    <button class="esquina der" onclick={alternarPausa} aria-label="Pausa">{pausa ? '▶' : '❚❚'}</button>
+
+    <p class="palabra" aria-live="polite">
+      {#if paso?.respiracion}
+        {#key paso.respiracion}
+          <span>{PALABRAS[(paso.respiracion - 1) % PALABRAS.length]}</span>
+        {/key}
+      {/if}
+    </p>
+
+    <div class="ondas" class:visibles={paso?.ondas}>
+      <Ondas v={momento.v} t={reloj} />
+    </div>
+
+    <div class="indicacion" aria-live="polite">
+      {#key momento.indice}
+        <p class="texto">{paso?.texto}</p>
+        {#if paso?.sub}<p class="subtexto">{paso.sub}</p>{/if}
+      {/key}
+    </div>
+
+    <p class="contador">
+      {#if paso?.respiracion}
+        {paso.respiracion} / {RESPIRACIONES}
+        {#if paso.ojos === 'abiertos'}<span class="pista">· mantén la mirada en las ondas</span>{/if}
+      {/if}
+    </p>
+
+    {#if pausa}
+      <div class="velo" onclick={alternarPausa} role="presentation">
+        <p>En pausa</p>
+        <button class="principal">Continuar</button>
+      </div>
     {/if}
   </div>
 
-  <section class="ajustes" aria-label="Ajustes">
-    <label>
-      <span>Vista</span>
-      <div class="segmentos">
-        <button class:on={comparar} onclick={() => (comparar = true)}>Comparar</button>
-        <button class:on={!comparar} onclick={() => (comparar = false)}>Una sola</button>
-      </div>
-    </label>
+{:else if fase === 'pregunta'}
+  <main class="centrado">
+    <h2>¿Lograste mantenerte en las sensaciones o estuviste pensando?</h2>
+    <div class="escala" role="group" aria-label="Escala del 1 al 5">
+      {#each ESCALA as n}
+        <button onclick={() => responder(n)}>{n}</button>
+      {/each}
+    </div>
+    <div class="extremos escala-extremos">
+      <small>Todo el tiempo pensando</small>
+      <small>Todo el tiempo en las sensaciones</small>
+    </div>
+  </main>
 
-    {#if !comparar}
-      <label>
-        <span>Estilo</span>
-        <div class="segmentos">
-          {#each ESTILOS as e}
-            <button class:on={estilo === e.id} onclick={() => (estilo = e.id)}>{e.nombre}</button>
-          {/each}
-        </div>
-      </label>
-    {/if}
-
-    <label>
-      <span>Patrón</span>
-      <select bind:value={patronId} disabled={activo}>
-        {#each PATRONES as p}<option value={p.id}>{p.nombre}</option>{/each}
-      </select>
-    </label>
-
-    <label>
-      <span>Duración</span>
-      <select bind:value={minutos} disabled={activo}>
-        <option value={1}>1 min</option>
-        <option value={2}>2 min</option>
-        <option value={3}>3 min</option>
-        <option value={5}>5 min</option>
-      </select>
-    </label>
-
-    <label class="check">
-      <input type="checkbox" bind:checked={conSonido} />
-      <span>Sonido suave</span>
-    </label>
-  </section>
-
-  <p class="nota">{patron.descripcion}</p>
-</main>
+{:else}
+  <main class="centrado">
+    {#if respuesta !== null}<p class="eco">Tu respuesta: {respuesta} / 5</p>{/if}
+    <h2>¿Quieres volverlo a intentar?</h2>
+    <div class="botones">
+      <button class="principal" onclick={comenzar}>Sí, otra vez</button>
+      <a class="secundario" href="#/">No, volver a los ejercicios</a>
+    </div>
+    <button class="enlace" onclick={() => (fase = 'ajustes')}>Cambiar el ritmo</button>
+  </main>
+{/if}
 
 <style>
-  main {
-    max-width: 980px; margin: 0 auto; padding: clamp(1.2rem, 4vw, 3rem) 1.2rem 4rem;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-  }
-  .volver { align-self: flex-start; }
-  header { margin-bottom: 1.5rem; }
-  .marca { margin: 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
-  h1 { margin: 0.3rem 0; font-size: clamp(2rem, 5vw, 2.8rem); }
+  main { max-width: 620px; margin: 0 auto; padding: clamp(1.2rem, 4vw, 3rem) 1.2rem 4rem; }
+  .marca { margin: 1.5rem 0 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
+  h1 { margin: 0.3rem 0; font-size: clamp(1.8rem, 5vw, 2.4rem); }
   .sub { margin: 0; color: var(--texto-suave); }
 
-  .escenario { width: 100%; display: flex; justify-content: center; }
-  .solo { width: min(440px, 80vw); }
-  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.6rem, 3vw, 2rem); }
-  .opcion {
-    background: none; border: 1px solid transparent; border-radius: var(--radio);
-    padding: 1rem 0.8rem 0.8rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.6rem;
-    transition: border-color 0.3s, background 0.3s;
-  }
-  .opcion:hover { background: var(--superficie); }
-  .opcion.elegido { border-color: var(--borde); background: var(--superficie); }
-  .opcion span { color: var(--texto-suave); font-size: 0.95rem; }
-  .opcion.elegido span { color: var(--texto); font-weight: 600; }
+  .vista-previa { width: min(260px, 60vw); aspect-ratio: 1; margin: 1.5rem auto 1rem; }
+  .ritmo { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1.5rem; }
+  .ritmo input { width: 100%; accent-color: var(--acento); }
+  .extremos { display: flex; justify-content: space-between; color: var(--texto-suave); }
 
-  .fase-trio {
-    font-family: var(--titulos); font-size: clamp(1.3rem, 3.5vw, 1.9rem); min-height: 2.2em; margin: 1rem 0 0;
-  }
-  .fase-trio small { font-family: var(--sans); font-size: 0.55em; color: var(--texto-suave); margin-left: 0.4rem; }
-  .tenue { color: var(--texto-suave); font-style: italic; }
-
-  .accion { display: flex; align-items: center; gap: 1rem; margin: 1rem 0 2rem; }
   .principal {
     background: var(--acento); color: white; border: 0; border-radius: 999px;
-    padding: 0.75rem 2.2rem; font-size: 1.05rem; cursor: pointer; transition: transform 0.15s, opacity 0.2s;
+    padding: 0.75rem 2.2rem; font-size: 1.05rem; cursor: pointer;
   }
-  .principal:hover { opacity: 0.9; }
-  .principal:active { transform: scale(0.97); }
-  .reloj { font-variant-numeric: tabular-nums; color: var(--texto-suave); }
+  .secundario {
+    border: 1px solid var(--borde); border-radius: 999px; color: inherit;
+    padding: 0.7rem 1.4rem; text-decoration: none; font-size: 0.95rem;
+  }
+  .enlace { background: none; border: 0; color: var(--texto-suave); cursor: pointer; margin-top: 1.2rem; text-decoration: underline; }
+  .nota { color: var(--texto-suave); font-size: 0.85rem; line-height: 1.7; margin-top: 1.5rem; }
+  kbd {
+    font: inherit; font-size: 0.8em; padding: 0.05rem 0.35rem;
+    border: 1px solid var(--borde); border-radius: 4px; background: var(--superficie);
+  }
 
-  .ajustes {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 1.6rem;
-    padding: 1rem 1.4rem; border-top: 1px solid var(--borde); width: 100%;
+  /* Sesión guiada */
+  .sesion {
+    position: fixed; inset: 0; background: var(--fondo);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem; padding: 1rem; text-align: center; transition: background 2s;
   }
-  .ajustes label { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: var(--texto-suave); }
-  .segmentos { display: inline-flex; border: 1px solid var(--borde); border-radius: 999px; overflow: hidden; }
-  .segmentos button { background: none; border: 0; padding: 0.35rem 0.9rem; cursor: pointer; color: var(--texto-suave); }
-  .segmentos button.on { background: var(--acento-claro); color: var(--acento); font-weight: 600; }
-  select {
-    background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 0.35rem 0.6rem;
+  .sesion.cerrados { background: color-mix(in srgb, var(--fondo) 85%, #000); }
+  .esquina {
+    position: absolute; top: 0.8rem; background: none; border: 0; cursor: pointer;
+    color: var(--texto-suave); font-size: 0.9rem; padding: 0.4rem 0.6rem; opacity: 0.6;
   }
-  .check input { accent-color: var(--acento); }
-  .nota { color: var(--texto-suave); font-size: 0.9rem; max-width: 36rem; }
+  .esquina:hover { opacity: 1; }
+  .izq { left: 0.8rem; }
+  .der { right: 0.8rem; }
 
-  @media (max-width: 600px) {
-    .trio { grid-template-columns: 1fr; max-width: 300px; }
+  .palabra {
+    margin: 0 0 -0.6rem; min-height: 1.6em; color: var(--azul);
+    font-family: var(--titulos); font-size: clamp(1.15rem, 3.2vw, 1.5rem); letter-spacing: 0.02em;
   }
+  .palabra span { display: inline-block; animation: aparecer 1.6s ease-out; }
+  .ondas { width: min(360px, 70vw, 45vh); aspect-ratio: 1; opacity: 0; transition: opacity 2.5s ease; }
+  .ondas.visibles { opacity: 1; }
+
+  .indicacion { min-height: 5.5rem; max-width: 34rem; }
+  .texto {
+    margin: 0; font-family: var(--titulos); font-size: clamp(1.5rem, 4.5vw, 2.3rem); line-height: 1.25;
+    animation: aparecer 1.2s ease-out;
+  }
+  .subtexto { margin: 0.5rem 0 0; color: var(--texto-suave); font-size: clamp(1rem, 2.6vw, 1.2rem); animation: aparecer 1.6s ease-out; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .contador { margin: 0; min-height: 1.4em; color: var(--texto-suave); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .pista { opacity: 0.7; }
+
+  .velo {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem; background: color-mix(in srgb, var(--fondo) 80%, transparent); backdrop-filter: blur(3px);
+    font-family: var(--titulos); font-size: 1.4rem;
+  }
+  .velo p { margin: 0; }
+
+  /* Pregunta y cierre */
+  .centrado { min-height: 80vh; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  h2 { font-size: clamp(1.4rem, 4vw, 1.9rem); line-height: 1.3; margin: 0 0 1.8rem; }
+  .escala { display: flex; justify-content: center; gap: clamp(0.4rem, 2vw, 0.9rem); }
+  .escala button {
+    width: clamp(3rem, 12vw, 3.8rem); aspect-ratio: 1; border-radius: 50%; cursor: pointer; font-size: 1.2rem;
+    background: var(--superficie); border: 1px solid var(--borde); transition: background 0.2s, border-color 0.2s;
+  }
+  .escala button:hover { background: var(--acento-claro); border-color: var(--acento); }
+  .escala-extremos { max-width: 24rem; margin: 0.8rem auto 0; width: 100%; text-align: left; gap: 1rem; }
+  .escala-extremos small:last-child { text-align: right; }
+  .eco { color: var(--texto-suave); margin: 0 0 0.5rem; }
+  .botones { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; align-items: center; }
 </style>

@@ -28,12 +28,12 @@ npm run check    # verificación de tipos
   - `Cuestionario.svelte`: una pregunta por pantalla, opciones mezcladas en cada intento, corrección al final
   - `textos/`: **banco de 16 textos inventados** (`d<dificultad>-l<longitud>.ts`), 10 preguntas cada uno.
     Criterios de dificultad y longitudes objetivo en `textos/index.ts`.
-- `src/lib/respiracion/` — Laterespiración
-  - `PantallaRespiracion.svelte`: pantalla actual (prototipo para comparar estilos)
-  - `patrones.ts`: patrones (4·6, 5·5, suspiro cíclico) y cálculo del llenado en el tiempo
-  - `sonido.ts`: tono suave opcional que sigue la respiración
-  - `estilos/`: Burbuja, Loto, Ondas (SVG; reciben solo `v` = llenado 0..1 y `t`)
-  - `Respiracion.svelte`: figura + indicación de fase
+- `src/lib/respiracion/` — 0 · Laterespiración guiada
+  - `guion.ts`: **el guion** (pasos 1–11 como línea de tiempo: instrucciones, 10 respiraciones con ojos abiertos,
+    10 con ojos cerrados) y el ritmo ajustable de las ondas. Para cambiar textos o duraciones, editar aquí.
+  - `PantallaRespiracion.svelte`: ajustes (ritmo con vista previa) → sesión guiada → pregunta 1–5 → ¿otra vez?
+  - `Ondas.svelte`: la figura (anillos SVG; recibe `v` = llenado 0..1 y `t`)
+  - `sonido.ts`: tono suave que sigue la respiración (ojos cerrados) y campanita final
 - Imágenes de los ejercicios: ponerlas en `public/` y escribir la ruta en `imagen` dentro de `ejercicios.ts`
 
 ## Publicación

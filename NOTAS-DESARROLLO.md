@@ -15,14 +15,20 @@ Estado al **6 de diciembre de 2026**. Para retomar el trabajo en la próxima ses
   (PixiJS si hace falta); `performance.now()` para los tiempos; PWA en GitHub Pages (repo por crear).
 - **Estética**: minimalista pero cuidada, con la paleta del sitio de Latento (`src/app.css`).
   Ramón enviará material visual más adelante.
-- **Laterespiración**: estilo elegido = **Burbuja**. Patrones disponibles: 4·6, 5·5, suspiro cíclico.
-  Sonido suave opcional (desactivado por defecto).
+- **Laterespiración** (6 dic, especificación de Ramón): solo el estilo **Ondas** (se quitaron Burbuja, Loto y los
+  patrones 4·6 / 5·5 / suspiro). Sesión guiada por instrucciones: fosas nasales → aire que entra → aire que sale →
+  aparecen las ondas → 10 respiraciones «Inhala · siente el aire que entra / Exhala · siente el aire que sale»
+  mirando las ondas → «Cierra los ojos» y otras 10 guiadas por un tono suave, campanita al final →
+  «¿Lograste mantenerte en las sensaciones o estuviste pensando?» (escala 1–5) → «¿Quieres volverlo a intentar?».
+  Ritmo: lo marcan las ondas, ajustable antes de empezar (6–14 s por respiración, 10 por defecto), sin cifras;
+  la frase del ajuste es «Respira a tu ritmo, cómodo. Elige el ritmo de tu respiración.».
+  Encima de las ondas, centradas, aparecen una a una (una por respiración, en bucle):
+  «Mantente atento.» «Tranquilo.» «Muy atento.» «Muy tranquilo.»
 
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.
 
-- `src/lib/respiracion/`: motor de patrones, sonido y estilos (Burbuja, Loto, Ondas), y el componente `Respiracion.svelte`.
 - **Menú de ejercicios** (6 dic): Laterespiración en un rectángulo grande arriba ("Te sugerimos empezar aquí"),
   debajo cuadros con espacio para imagen (vacío por ahora). Los ejercicios no programados llevan a "en construcción".
 - **00 · Lectura v1** (6 dic, especificación de Ramón): fondo negro, texto blanco en una línea que cambia a intervalos
@@ -34,7 +40,7 @@ Estado al **6 de diciembre de 2026**. Para retomar el trabajo en la próxima ses
 - **Banco de textos** (6 dic, luz verde de Ramón para que Claude los escriba): 16 historias inventadas,
   4 dificultades × 4 longitudes (≈200/400/600/1000 palabras), 10 preguntas cada una. Las preguntas de los
   niveles 3–4 incluyen causa e inferencia. Las opciones se mezclan en cada intento.
-- `src/lib/respiracion/PantallaRespiracion.svelte`: prototipo para comparar estilos (se abre desde el menú).
+- `src/lib/respiracion/`: Laterespiración guiada (ver arriba).
 - Fundamentos teóricos: `../ManifiestoYfundamentos/RefuerzoCognitivo/refuerzo-cognitivo.pdf`.
 
 ## Cómo se trabajará a partir de ahora
@@ -46,7 +52,7 @@ sin proponer diseños propios salvo que se le pregunte.
 
 - Especificaciones de los ejercicios (las dará Ramón).
 - Imágenes de cada ejercicio (espacio ya reservado en el menú).
-- Desarrollar a fondo Laterespiración.
+- Laterespiración: guardar la respuesta de la escala 1–5 (necesita persistencia local); sonidos de Laila.
 - Lectura: textos del banco aprobados por Ramón (6 dic). Siguiente: calcular el nivel lector y sugerir
   velocidad/complejidad cómoda y retadora (necesita guardar resultados).
 - (Aparcado) Estructura de la sesión: meteo personal → respiración → ejercicios → bisagra → cierre
