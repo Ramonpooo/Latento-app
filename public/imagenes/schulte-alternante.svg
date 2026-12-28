@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Tabla de Schulte alternante">
+  <rect width="120" height="120" fill="#e5f2f0"/>
+  <g font-family="system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <rect x="18" y="18" width="26" height="26" rx="5" fill="#2b4f8c"/><text x="31" y="36.5" fill="#fff">3</text>
+    <rect x="47" y="18" width="26" height="26" rx="5" fill="#f3b184"/><text x="60" y="36.5" fill="#2b2a33">1</text>
+    <rect x="76" y="18" width="26" height="26" rx="5" fill="#2b4f8c"/><text x="89" y="36.5" fill="#fff">5</text>
+    <rect x="18" y="47" width="26" height="26" rx="5" fill="#f3b184"/><text x="31" y="65.5" fill="#2b2a33">4</text>
+    <rect x="47" y="47" width="26" height="26" rx="5" fill="#2b4f8c"/><text x="60" y="65.5" fill="#fff">1</text>
+    <rect x="76" y="47" width="26" height="26" rx="5" fill="#f3b184"/><text x="89" y="65.5" fill="#2b2a33">2</text>
+    <rect x="18" y="76" width="26" height="26" rx="5" fill="#2b4f8c"/><text x="31" y="94.5" fill="#fff">2</text>
+    <rect x="47" y="76" width="26" height="26" rx="5" fill="#f3b184"/><text x="60" y="94.5" fill="#2b2a33">3</text>
+    <rect x="76" y="76" width="26" height="26" rx="5" fill="#2b4f8c"/><text x="89" y="94.5" fill="#fff">4</text>
+  </g>
+</svg>

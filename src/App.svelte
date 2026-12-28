@@ -5,6 +5,7 @@
   import PantallaRespiracion from './lib/respiracion/PantallaRespiracion.svelte'
   import EnConstruccion from './lib/pantallas/EnConstruccion.svelte'
   import PantallaLectura from './lib/lectura/PantallaLectura.svelte'
+  import PantallaSchulte from './lib/schulte/PantallaSchulte.svelte'
   import { buscar } from './lib/ejercicios'
 
   const leer = () => location.hash.replace(/^#\/?/, '')
@@ -28,6 +29,10 @@
   <PantallaLectura modo="fijo" />
 {:else if ruta === 'ejercicio/lectura-libre'}
   <PantallaLectura modo="libre" />
+{:else if ruta === 'ejercicio/schulte'}
+  <PantallaSchulte modo="clasica" />
+{:else if ruta === 'ejercicio/schulte-alternante'}
+  <PantallaSchulte modo="alternante" />
 {:else if ejercicio}
   <EnConstruccion {ejercicio} />
 {:else}

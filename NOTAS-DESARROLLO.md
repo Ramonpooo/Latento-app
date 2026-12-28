@@ -30,6 +30,11 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   pequeña leyenda. Los dos ejercicios de lectura trabajan focalizada + sostenida; Laterespiración, sostenida. «Lectura» pasa a llamarse
   **«Lectura a velocidad impuesta»** (el id y la dirección siguen siendo `lectura`).
 
+- **Tablas de Schulte** (28 dic, decisión de Ramón): dos ejercicios separados, clásica (focalizada) y alternante
+  (alternante), con 4 niveles y ajustes libres; el cronómetro solo se ve al final. Al fallar: aviso breve, se cuenta
+  el error y se sigue. Coste de cambio = tiempo alternando − tiempo de una tabla previa con las mismas fichas sin
+  alternar (se puede desactivar). Aparcado: varias tablas en serie (sostenida) y doble tarea con sonidos (dividida).
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.

@@ -30,6 +30,9 @@ npm run check    # verificación de tipos
   - `Cuestionario.svelte`: una pregunta por pantalla, opciones mezcladas en cada intento, corrección al final
   - `textos/`: **banco de 16 textos inventados** (`d<dificultad>-l<longitud>.ts`), 10 preguntas cada uno.
     Criterios de dificultad y longitudes objetivo en `textos/index.ts`.
+- `src/lib/schulte/` — Tabla de Schulte y Tabla de Schulte alternante (mismo componente, prop `modo`)
+  - `motor.ts`: **los 4 niveles de cada ejercicio** (`NIVELES`), secuencias y colocación de las fichas
+  - `PantallaSchulte.svelte`: ajustes → instrucción → tabla → resultado (el tiempo solo se ve al final)
 - `src/lib/respiracion/` — 0 · Laterespiración guiada
   - `guion.ts`: **el guion** (pasos 1–11 como línea de tiempo: instrucciones, 10 respiraciones con ojos abiertos,
     10 con ojos cerrados) y el ritmo ajustable de las ondas. Para cambiar textos o duraciones, editar aquí.

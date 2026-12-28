@@ -56,6 +56,14 @@ export const EJERCICIOS: Ejercicio[] = [
     id: 'lectura-libre', nombre: 'Lectura a tu ritmo', imagen: 'imagenes/lectura.jpg',
     latencias: ['focalizada', 'sostenida'], disponible: true,
   },
+  {
+    id: 'schulte', nombre: 'Tabla de Schulte', imagen: 'imagenes/schulte.svg',
+    latencias: ['focalizada'], disponible: true,
+  },
+  {
+    id: 'schulte-alternante', nombre: 'Tabla de Schulte alternante', imagen: 'imagenes/schulte-alternante.svg',
+    latencias: ['alternante'], disponible: true,
+  },
   { id: 'movimiento', nombre: 'Movimiento consciente', disponible: false },
   { id: 'matematicas', nombre: 'Cognición y matemáticas', disponible: false },
 ]
