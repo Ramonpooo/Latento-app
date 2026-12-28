@@ -1,6 +1,7 @@
 <script lang="ts">
   // Pantalla provisional para los ejercicios que aún no están programados.
   import type { Ejercicio } from '../ejercicios'
+  import Etiquetas from '../Etiquetas.svelte'
   import Volver from './Volver.svelte'
 
   let { ejercicio }: { ejercicio: Ejercicio } = $props()
@@ -9,6 +10,7 @@
 <main>
   <Volver />
   <h1>{ejercicio.nombre}</h1>
+  <Etiquetas latencias={ejercicio.latencias} nombres />
   <p>Este ejercicio todavía está en construcción.</p>
 </main>
 

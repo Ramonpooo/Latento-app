@@ -4,6 +4,8 @@
   //  - 'libre': el lector pasa a la línea siguiente con un clic; la velocidad la marca él.
   // Ajustes → lectura en pantalla negra, una línea → cuestionario → resultado.
   import { onDestroy } from 'svelte'
+  import { buscar } from '../ejercicios'
+  import Etiquetas from '../Etiquetas.svelte'
   import Volver from '../pantallas/Volver.svelte'
   import Cuestionario from './Cuestionario.svelte'
   import SelectorTexto from './SelectorTexto.svelte'
@@ -16,7 +18,8 @@
 
   type Fase = 'ajustes' | 'leyendo' | 'cuestionario' | 'resultado'
   const FUENTE = 'Georgia, "Iowan Old Style", Palatino, serif'
-  const titulo = $derived(modo === 'fijo' ? 'Lectura' : 'Lectura a tu ritmo')
+  const ejercicio = $derived(buscar(modo === 'fijo' ? 'lectura' : 'lectura-libre')!)
+  const titulo = $derived(ejercicio.nombre)
 
   let fase: Fase = $state('ajustes')
   let dificultad: Nivel = $state(1)
@@ -147,6 +150,7 @@
     <p class="sub">
       {palabras.length} palabras{modo === 'fijo' ? ` · unos ${mmss((palabras.length * 60) / ppm)} a esta velocidad` : ''}
     </p>
+    <div class="etiquetas"><Etiquetas latencias={ejercicio.latencias} nombres /></div>
 
     <section class="ajustes">
       <SelectorTexto bind:dificultad bind:longitud />
@@ -239,6 +243,8 @@
   .marca { margin: 1.5rem 0 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--acento); }
   h1 { margin: 0.3rem 0; font-size: clamp(1.8rem, 5vw, 2.4rem); }
   .sub { margin: 0 0 1.5rem; color: var(--texto-suave); }
+
+  .etiquetas { margin-bottom: 1.5rem; }
 
   .ajustes, .pausa { display: flex; flex-direction: column; gap: 1.2rem; }
   .ajustes {

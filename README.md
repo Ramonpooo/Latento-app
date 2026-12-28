@@ -15,13 +15,15 @@ npm run check    # verificación de tipos
 ## Estructura
 
 - `src/App.svelte` — navegación por hash: `#/` menú, `#/respiracion`, `#/ejercicio/<id>`
-- `src/lib/ejercicios.ts` — **catálogo del menú**: nombre, número, imagen y si está disponible.
+- `src/lib/ejercicios.ts` — **catálogo del menú**: nombre, imagen, latencias que trabaja y si está disponible.
+  También define las cuatro latencias (`LATENCIAS`: nombre, leyenda, icono), que son etiquetas, no ejercicios.
   Para añadir o quitar un ejercicio, editar solo esta lista.
-- `src/lib/menu/Menu.svelte` — menú: Laterespiración destacada arriba + cuadrícula de ejercicios
+- `src/lib/Etiquetas.svelte` — iconos de las latencias de un ejercicio (con o sin nombre)
+- `src/lib/menu/Menu.svelte` — menú: Laterespiración destacada arriba + leyenda de latencias + cuadrícula de ejercicios
 - `src/lib/pantallas/` — `EnConstruccion.svelte` (ejercicios aún no programados), `Volver.svelte`
 - `src/lib/lectura/` — 00 · Lectura, en dos modos (mismo componente, prop `modo`)
   - `PantallaLectura.svelte`: ajustes → lectura en pantalla negra, una línea → cuestionario → resultado.
-    `modo="fijo"` (Lectura): la línea cambia sola a intervalos regulares (50–1000 ppm).
+    `modo="fijo"` (Lectura a velocidad impuesta): la línea cambia sola a intervalos regulares (50–1000 ppm).
     `modo="libre"` (Lectura a tu ritmo): el lector pasa de línea con clic / espacio; se mide su velocidad.
   - `motor.ts`: límites (1–10 palabras por línea, 50–1000 ppm), intervalo por línea, tamaño de letra fijo
   - `SelectorTexto.svelte`: elegir dificultad (1–4) × longitud (1–4)

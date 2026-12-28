@@ -1,6 +1,6 @@
 # Notas de desarrollo · Latento app
 
-Estado al **6 de diciembre de 2026**. Para retomar el trabajo en la próxima sesión.
+Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima sesión.
 
 ## Decisiones tomadas
 
@@ -24,6 +24,11 @@ Estado al **6 de diciembre de 2026**. Para retomar el trabajo en la próxima ses
   la frase del ajuste es «Respira a tu ritmo, cómodo. Elige el ritmo de tu respiración.».
   Encima de las ondas, centradas, aparecen una a una (una por respiración, en bucle):
   «Mantente atento.» «Tranquilo.» «Muy atento.» «Muy tranquilo.»
+
+- **Latencias como etiquetas** (28 dic, decisión de Ramón): focalizada, sostenida, alternante y dividida dejan de ser
+  ejercicios del menú; son etiquetas con icono de los ejercicios reales. El menú muestra los cuatro iconos con una
+  pequeña leyenda. Los dos ejercicios de lectura trabajan focalizada + sostenida; Laterespiración, sostenida. «Lectura» pasa a llamarse
+  **«Lectura a velocidad impuesta»** (el id y la dirección siguen siendo `lectura`).
 
 ## Lo que existe
 

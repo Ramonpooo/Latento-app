@@ -4,13 +4,38 @@
 // Los nombres siguen el documento de fundamentos (sin números: decisión de Ramón, 6 dic)
 // (../ManifiestoYfundamentos/RefuerzoCognitivo/refuerzo-cognitivo.tex).
 // `imagen`: ruta a una imagen en public/ (sin imagen: se muestra el espacio reservado).
-// Iconos de atención: los mismos que la ficha del sitio (sitio-web/assets/iconos/).
+// `latencias`: capacidades que trabaja el ejercicio; se muestran como iconos (ver LATENCIAS).
 // `disponible`: false = el cuadro aparece, pero lleva a la pantalla "en construcción".
+
+// Las cuatro latencias no son ejercicios: son las etiquetas de los ejercicios.
+// Iconos: los mismos que la ficha del sitio (sitio-web/assets/iconos/).
+export type Latencia = 'focalizada' | 'sostenida' | 'alternante' | 'dividida'
+
+// El orden de esta lista es el orden de la leyenda y de las etiquetas.
+export const LATENCIAS: { id: Latencia; nombre: string; leyenda: string; icono: string }[] = [
+  {
+    id: 'focalizada', nombre: 'Latención focalizada', icono: 'imagenes/atencion-focalizada.svg',
+    leyenda: 'Mantener un único foco a pesar de los estímulos que compiten por tu atención.',
+  },
+  {
+    id: 'sostenida', nombre: 'Latención sostenida', icono: 'imagenes/atencion-sostenida.svg',
+    leyenda: 'Mantener la atención en el tiempo.',
+  },
+  {
+    id: 'alternante', nombre: 'Latención alternante', icono: 'imagenes/atencion-alternante.svg',
+    leyenda: 'Cambiar de una tarea a otra sin perder el hilo.',
+  },
+  {
+    id: 'dividida', nombre: 'Latención dividida', icono: 'imagenes/atencion-dividida.svg',
+    leyenda: 'Mantener una atención global en varias tareas a la vez.',
+  },
+]
 
 export interface Ejercicio {
   id: string
   nombre: string
   imagen?: string
+  latencias?: Latencia[]
   disponible: boolean
 }
 
@@ -18,16 +43,19 @@ export interface Ejercicio {
 export const RESPIRACION: Ejercicio = {
   id: 'respiracion',
   nombre: 'Laterespiración',
+  latencias: ['sostenida'],
   disponible: true,
 }
 
 export const EJERCICIOS: Ejercicio[] = [
-  { id: 'lectura', nombre: 'Lectura', imagen: 'imagenes/lectura.jpg', disponible: true },
-  { id: 'lectura-libre', nombre: 'Lectura a tu ritmo', imagen: 'imagenes/lectura.jpg', disponible: true },
-  { id: 'latencion-dividida', nombre: 'Latención dividida', imagen: 'imagenes/atencion-dividida.svg', disponible: false },
-  { id: 'latencion-sostenida', nombre: 'Latención sostenida', imagen: 'imagenes/atencion-sostenida.svg', disponible: false },
-  { id: 'latencion-focalizada', nombre: 'Latención focalizada', imagen: 'imagenes/atencion-focalizada.svg', disponible: false },
-  { id: 'latencion-alternante', nombre: 'Latención alternante', imagen: 'imagenes/atencion-alternante.svg', disponible: false },
+  {
+    id: 'lectura', nombre: 'Lectura a velocidad impuesta', imagen: 'imagenes/lectura.jpg',
+    latencias: ['focalizada', 'sostenida'], disponible: true,
+  },
+  {
+    id: 'lectura-libre', nombre: 'Lectura a tu ritmo', imagen: 'imagenes/lectura.jpg',
+    latencias: ['focalizada', 'sostenida'], disponible: true,
+  },
   { id: 'movimiento', nombre: 'Movimiento consciente', disponible: false },
   { id: 'matematicas', nombre: 'Cognición y matemáticas', disponible: false },
 ]

@@ -1,7 +1,9 @@
 <script lang="ts">
-  // Menú de ejercicios: Laterespiración destacada arriba y una cuadrícula de cuadros debajo.
+  // Menú de ejercicios: Laterespiración destacada arriba, la leyenda de las latencias
+  // y una cuadrícula de cuadros debajo, cada uno con los iconos de lo que trabaja.
   import { onDestroy } from 'svelte'
-  import { RESPIRACION, EJERCICIOS, type Ejercicio } from '../ejercicios'
+  import { RESPIRACION, EJERCICIOS, LATENCIAS, type Ejercicio } from '../ejercicios'
+  import Etiquetas from '../Etiquetas.svelte'
   import Ondas from '../respiracion/Ondas.svelte'
   import { llenadoLibre } from '../respiracion/guion'
 
@@ -29,9 +31,23 @@
     <div class="texto">
       <p class="sugerencia">Te sugerimos empezar aquí</p>
       <h2>{RESPIRACION.nombre}</h2>
+      <div class="etiquetas-destacado"><Etiquetas latencias={RESPIRACION.latencias} nombres /></div>
       <span class="ir">Comenzar →</span>
     </div>
   </a>
+
+  <section class="leyenda" aria-labelledby="titulo-leyenda">
+    <h2 id="titulo-leyenda">Qué trabaja cada ejercicio</h2>
+    <p>Estos iconos indican las capacidades de atención que entrenas en cada uno.</p>
+    <ul>
+      {#each LATENCIAS as l (l.id)}
+        <li>
+          <img src={l.icono} alt="" />
+          <div><b>{l.nombre}</b><span>{l.leyenda}</span></div>
+        </li>
+      {/each}
+    </ul>
+  </section>
 
   <ul class="cuadricula">
     {#each EJERCICIOS as e (e.id)}
@@ -43,6 +59,7 @@
           <span class="nombre">
             {e.nombre}
           </span>
+          <div class="etiquetas"><Etiquetas latencias={e.latencias} /></div>
         </a>
       </li>
     {/each}
@@ -75,10 +92,24 @@
   .ondas-figura { height: 96%; aspect-ratio: 1; }
   .sugerencia { margin: 0; font-size: 0.9rem; color: var(--acento); }
   .destacado h2 { margin: 0.2rem 0 0.8rem; font-size: clamp(1.6rem, 4vw, 2.2rem); }
+  .etiquetas-destacado { display: flex; margin-bottom: 1rem; }
   .ir {
     display: inline-block; background: var(--acento); color: white; border-radius: 999px;
     padding: 0.55rem 1.6rem;
   }
+
+  .leyenda { margin-bottom: 2rem; }
+  .leyenda h2 { margin: 0; font-size: 1.3rem; }
+  .leyenda p { margin: 0.3rem 0 1rem; font-size: 0.95rem; color: var(--texto-suave); }
+  .leyenda ul {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 0.9rem 1.5rem;
+  }
+  .leyenda li { display: flex; gap: 0.8rem; align-items: center; }
+  .leyenda img { flex: none; width: 48px; height: 48px; border-radius: 10px; }
+  .leyenda b, .leyenda span { display: block; line-height: 1.35; }
+  .leyenda b { font-size: 0.95rem; font-weight: 600; }
+  .leyenda span { font-size: 0.88rem; color: var(--texto-suave); }
 
   .cuadricula {
     list-style: none; margin: 0; padding: 0;
@@ -92,11 +123,14 @@
   .cuadro .imagen { aspect-ratio: 1; }
   .nombre { font-size: 0.95rem; line-height: 1.3; padding: 0 0.2rem 0.2rem; }
 
+  .etiquetas { margin-top: auto; padding: 0 0.2rem 0.2rem; }
+
   .destacado:hover, .cuadro:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgb(0 0 0 / 0.07); }
   .destacado:focus-visible, .cuadro:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
   @media (max-width: 600px) {
     .destacado { grid-template-columns: 1fr; text-align: center; }
+    .etiquetas-destacado { justify-content: center; }
     .cuadricula { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
