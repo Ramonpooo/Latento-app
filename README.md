@@ -40,7 +40,7 @@ npm run check    # verificación de tipos
 - `src/lib/cocina/` — La cocina: retirar cada plato en su punto, sazonarlo y retener una receta (una realización por vez)
   - `motor.ts`: límites de los ajustes, tiempos de los platos y estado de los fogones
   - `Sarten.svelte`: la figura · `sonido.ts`: chisporroteo de ambiente
-  - `recetas.ts`: **las 6 recetas inventadas** (2 por cantidad de detalles, 10 preguntas cada una) · `voz.ts`: lectura en voz alta
+  - `recetas.ts`: **las 15 recetas inventadas** (5 por cantidad de detalles, 10 preguntas cada una) · `voz.ts`: lectura en voz alta
   - `Ambiente.svelte`: la llegada a la cocina · `Ingrediente.svelte`: iconos de los frascos
   - `PantallaCocina.svelte`: ajustes → ambiente → cocina → preguntas → resultado por fogón
 - `src/lib/respiracion/` — 0 · Laterespiración guiada

@@ -50,7 +50,7 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
     está al 100 % si sale en su punto y con todos sus ingredientes; si falta alguno, cuenta en proporción.
   - **Receta** leída, escuchada (voz del navegador) o ambas: a propósito, no tiene relación con los platos. La partida dura
     lo que dura la receta. Al final, preguntas (1–10). Velocidad y cantidad de detalles ajustables.
-  El chisporroteo es solo ambiente: no avisa de nada. Las 6 recetas las escribió Claude; **pendiente de que Ramón las revise**.
+  El chisporroteo es solo ambiente: no avisa de nada. Las 15 recetas (5 por cantidad de detalles) las escribió Claude; **pendiente de que Ramón las revise**.
   Idea para más adelante: ocultar los ingredientes que faltan, para tener que recordarlos.
 
 ## Lo que existe
