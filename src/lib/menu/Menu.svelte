@@ -19,6 +19,8 @@
 </script>
 
 <main>
+  <a class="sitio" href="https://ramonpooo.github.io/Latento/">← Ir a la página de Latento</a>
+
   <header>
     <p class="marca">Latento · Entrenamiento</p>
     <h1>Ejercicios</h1>
@@ -88,6 +90,13 @@
   h1 { margin: 0.3rem 0 0; font-size: clamp(2rem, 5vw, 2.8rem); }
 
   a { color: inherit; text-decoration: none; }
+
+  .sitio {
+    display: inline-block; margin-bottom: 1.5rem; padding: 0.55rem 1.2rem; font-size: 0.95rem;
+    color: var(--acento); background: var(--superficie); border: 1px solid var(--acento); border-radius: 999px;
+  }
+  .sitio:hover { background: var(--acento-claro); }
+  .sitio:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
 
   /* Espacio reservado para la imagen de cada ejercicio. */
   .imagen {

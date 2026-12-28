@@ -170,4 +170,4 @@ sin proponer diseños propios salvo que se le pregunte.
 - (Aparcado) Estructura de la sesión: meteo personal → respiración → ejercicios → bisagra → cierre
   (solo idea general, sin cerrar).
 - Persistencia local de resultados y exportación.
-- Enlazar la app desde el sitio de Latento (y la app al sitio).
+- ~~Enlazar la app desde el sitio de Latento (y la app al sitio)~~ → hecho (28 dic).

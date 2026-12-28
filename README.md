@@ -107,8 +107,8 @@ cruzados. Nada más depende de que vivan bajo el mismo dominio.
   y tarjeta en la portada (`index.html`, sección `#latento`).
 - **Latento → página personal**: enlace en el pie de todas las páginas y en `proyecto.html` (equipo).
 - **Latento → app**: enlace "Ejercicios" en el menú de todas las páginas y destacado en la portada.
-- **App → Latento**: la app es independiente pero debe enlazar al sitio
-  (enlace aún por hacer). Comparten paleta de colores (`sitio-web/assets/style.css` ↔ `latento-app/src/app.css`).
+- **App → Latento**: botón «Ir a la página de Latento» arriba del menú de la app.
+  Comparten paleta de colores (`sitio-web/assets/style.css` ↔ `latento-app/src/app.css`).
 - **Fundamentos → sitio y app**: los documentos LaTeX de `TDCCP/ManifiestoYfundamentos/`
   son la fuente del contenido teórico de ambos.
 
