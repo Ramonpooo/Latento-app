@@ -14,7 +14,7 @@ npm run check    # verificación de tipos
 
 ## Estructura
 
-- `src/App.svelte` — navegación por hash: `#/` menú, `#/respiracion`, `#/libreta`, `#/ejercicio/<id>`
+- `src/App.svelte` — navegación por hash: `#/` menú, `#/respiracion`, `#/guia`, `#/libreta`, `#/libreta/ejercicios`, `#/ejercicio/<id>`
 - `src/lib/ejercicios.ts` — **catálogo del menú**: nombre, imagen, capacidades que trabaja y si está disponible.
   También define las capacidades (`CAPACIDADES`: nombre, leyenda, icono): las cuatro latencias y la memoria
   de trabajo. Son etiquetas, no ejercicios.
@@ -55,6 +55,7 @@ npm run check    # verificación de tipos
   - `PantallaRespiracion.svelte`: ajustes (ritmo con vista previa) → sesión guiada → pregunta 1–5 → ¿otra vez?
   - `Ondas.svelte`: la figura (anillos SVG; recibe `v` = llenado 0..1 y `t`)
   - `sonido.ts`: tono suave que sigue la respiración (ojos cerrados) y campanita final
+- `src/lib/guia/` — Cómo entrenar: cuántos ejercicios hacer y cómo ajustarlos (`consejos.ts`: los textos)
 - `src/lib/libreta/` — Tu libreta: plantillas para organizar el día, la semana o el mes (actividad de inicio, no ejercicio)
   - `plantillas.ts`: **las seis plantillas** (día, semana y mes × «ahora» y «ya pasó») y su versión en texto para copiar
   - `Hoja.svelte`: la plantilla dibujada como hoja · `PantallaLibreta.svelte`: elegir → copiar → invitación a llenarla

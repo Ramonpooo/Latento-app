@@ -1,9 +1,10 @@
 <script lang="ts">
-  // Navegación por hash (#/ = menú, #/respiracion, #/libreta, #/ejercicio/<id>).
+  // Navegación por hash (#/ = menú, #/respiracion, #/guia, #/libreta, #/ejercicio/<id>).
   // Funciona en GitHub Pages sin configurar el servidor.
   import Menu from './lib/menu/Menu.svelte'
   import PantallaRespiracion from './lib/respiracion/PantallaRespiracion.svelte'
   import PantallaLibreta from './lib/libreta/PantallaLibreta.svelte'
+  import PantallaGuia from './lib/guia/PantallaGuia.svelte'
   import EnConstruccion from './lib/pantallas/EnConstruccion.svelte'
   import PantallaLectura from './lib/lectura/PantallaLectura.svelte'
   import PantallaSchulte from './lib/schulte/PantallaSchulte.svelte'
@@ -32,8 +33,12 @@
 
 {#if ruta === 'respiracion'}
   <PantallaRespiracion />
+{:else if ruta === 'guia'}
+  <PantallaGuia />
 {:else if ruta === 'libreta'}
   <PantallaLibreta />
+{:else if ruta === 'libreta/ejercicios'}
+  <PantallaLibreta inicial="ejercicios" />
 {:else if ruta === 'ejercicio/lectura'}
   <PantallaLectura modo="fijo" />
 {:else if ruta === 'ejercicio/lectura-libre'}

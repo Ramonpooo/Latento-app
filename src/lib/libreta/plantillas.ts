@@ -189,6 +189,36 @@ export const PLANTILLAS: Record<Periodo, Record<Momento, Plantilla>> = {
   },
 }
 
+// Aparte de los periodos: para acompañar el entrenamiento. No distingue momentos.
+const ejercicio = (titulo: string): Seccion => ({
+  titulo,
+  campos: [
+    linea('Cuál'),
+    linea('Ajustes'),
+    linea('Resultado'),
+    linea('Cómo lo sentí', 'fácil, en su punto o demasiado'),
+  ],
+})
+export const EJERCICIOS_HOY: Plantilla = {
+  titulo: 'Mis ejercicios de hoy',
+  cuando: 'Elige tus ejercicios antes de entrenar y completa cada uno al terminarlo. Con uno ya es suficiente.',
+  secciones: [
+    {
+      titulo: 'Antes de empezar',
+      campos: [
+        linea('Fecha'),
+        linea('Tiempo que tengo'),
+        linea('Energía', 'baja, media o alta'),
+        linea('Hoy me apetece algo', 'tranquilo, exigente o al límite'),
+      ],
+    },
+    ejercicio('Primer ejercicio'),
+    ejercicio('Segundo ejercicio'),
+    ejercicio('Tercer ejercicio'),
+    { titulo: 'Cierre', campos: [linea('Algo que noté'), linea('La próxima vez cambiaré', 'una sola cosa')] },
+  ],
+}
+
 /** Texto listo para pegar en una aplicación de notas, simple o con formato Markdown. */
 export function aTexto(p: Plantilla, markdown: boolean): string {
   const renglones: string[] = [markdown ? `# ${p.titulo}` : p.titulo.toUpperCase()]

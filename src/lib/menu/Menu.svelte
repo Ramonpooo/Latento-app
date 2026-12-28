@@ -41,9 +41,14 @@
     <div class="texto">
       <p class="sugerencia">Y si crees que puede ayudarte</p>
       <h2>{LIBRETA.nombre}</h2>
-      <p class="resumen">Ideas de plantillas para tu día, tu semana o tu mes. Puedes integrarlas en la agenda o el cuaderno que ya usas.</p>
+      <p class="resumen">Ideas de plantillas para tu día, tu semana, tu mes o tus ejercicios de hoy. Puedes integrarlas en la agenda o el cuaderno que ya usas.</p>
       <span class="ir">Ver plantillas →</span>
     </div>
+  </a>
+
+  <a class="guia" href="#/guia">
+    <span><b>¿Por dónde empiezo?</b> Cuántos ejercicios hacer y cómo ajustarlos a ti.</span>
+    <span class="flecha">Cómo entrenar →</span>
   </a>
 
   <section class="leyenda" aria-labelledby="titulo-leyenda">
@@ -97,7 +102,6 @@
     background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
     margin-bottom: 1.2rem; transition: transform 0.2s, box-shadow 0.2s;
   }
-  .destacado.libreta { margin-bottom: 2rem; }
   .destacado .imagen { aspect-ratio: 4 / 3; }
   .resumen { margin: 0 0 1rem; line-height: 1.5; color: var(--texto-suave); }
   .imagen.ondas { background: color-mix(in srgb, var(--azul) 12%, var(--superficie)); }
@@ -109,6 +113,14 @@
     display: inline-block; background: var(--acento); color: white; border-radius: 999px;
     padding: 0.55rem 1.6rem;
   }
+
+  .guia {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.5rem; margin-bottom: 2rem;
+    padding: 1rem 1.2rem; line-height: 1.45; background: var(--acento-claro); border-radius: var(--radio);
+  }
+  .guia:hover .flecha { text-decoration: underline; }
+  .guia:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+  .flecha { color: var(--acento); font-weight: 600; }
 
   .leyenda { margin-bottom: 2rem; }
   .leyenda h2 { margin: 0; font-size: 1.3rem; }

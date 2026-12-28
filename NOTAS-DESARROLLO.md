@@ -79,6 +79,32 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   active el aviso. **Nombres propuestos por Claude, pendientes de que Ramón los confirme.**
 - **Siguiente paso** (28 dic): Ramón y sus amigos usarán la app; los próximos ajustes saldrán de sus comentarios.
 
+## Próximo: sesiones personalizadas (discutido el 28 dic, sin programar)
+**En pausa:** Ramón probará antes los ejercicios para decidir cómo evaluar su dificultad y diversidad; sus amigos juegan y opinan.
+
+Idea de Ramón:
+- El usuario elige tiempo disponible, intensidad (tranquilo, exigente, al límite) y qué entrenar (puntos débiles, fuertes o ambos).
+- La sesión se ajusta a sus datos anteriores. Todo en local.
+- Una primera sesión estándar recorre todos los ejercicios en su versión más corta y fija el punto de partida.
+- Pequeños gráficos de perfil cognitivo.
+
+Propuestas de Claude, **pendientes de que Ramón las decida**:
+- Orden: 1) guardar resultados con sus ajustes, 2) primera sesión y perfil, 3) sesiones personalizadas.
+- Guardado local: varios perfiles por dispositivo, sin contraseña; pantalla «Mi progreso»; descargar, recuperar y borrar los datos.
+- Primera sesión de unos 20 min (estimación), de una vez o en dos partes; una sola lectura; ensayo breve antes de cada
+  ejercicio; varios intentos en las memorias (excepción a «una sola realización»).
+- Intensidad como aciertos esperados: 90 / 80 / 65 % (valores por probar).
+- Hace falta una escala interna de dificultad por ejercicio para poder compararlos; se calibraría con el uso.
+- El punto de partida se afina en las 3 primeras sesiones, por el efecto de la práctica.
+- Perfil con barras horizontales por capacidad y zona de incertidumbre, mejor que radar. Nombre: «Tu perfil», no «diagnóstico».
+
+- **Cómo entrenar** y plantilla **Mis ejercicios de hoy** (28 dic, idea de Ramón): pauta breve y nada técnica mientras no haya
+  sesiones personalizadas. Cuántos ejercicios según el tiempo, empezar con los valores iniciales y cambiar una sola cosa
+  cada vez según cómo se sintió. La plantilla está en Tu libreta y es el primer paso de la guía (se planea con ella).
+  La guía anuncia que más adelante se podrá crear una cuenta y guardar los progresos (petición de Ramón). Ojo: lo primero
+  previsto es un perfil local, no una cuenta en línea; al hacerlo, explicar la diferencia. Textos de Claude, **pendientes de que Ramón los revise**.
+  Al cambiar el nombre de un ajuste, revisar `src/lib/guia/consejos.ts`.
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.

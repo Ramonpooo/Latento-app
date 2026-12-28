@@ -4,19 +4,24 @@
   import Volver from '../pantallas/Volver.svelte'
   import Hoja from './Hoja.svelte'
   import { LIBRETA } from '../ejercicios'
-  import { PERIODOS, MOMENTOS, PLANTILLAS, aTexto, type Periodo, type Momento } from './plantillas'
+  import { PERIODOS, MOMENTOS, PLANTILLAS, EJERCICIOS_HOY, aTexto, type Periodo, type Momento } from './plantillas'
+
+  // `inicial`: tema con el que se abre (la guía enlaza directamente a la plantilla de ejercicios).
+  type Tema = Periodo | 'ejercicios'
+  let { inicial = 'dia' }: { inicial?: Tema } = $props()
 
   type Soporte = 'notas' | 'agenda' | 'papel'
   const MOMENTO_IDS: Momento[] = ['ahora', 'pasado']
 
   let fase: 'elegir' | 'llenar' = $state('elegir')
-  let periodo: Periodo = $state('dia')
+  // svelte-ignore state_referenced_locally
+  let tema = $state<Tema>(inicial)
   let momento: Momento = $state('ahora')
   let soporte: Soporte = $state('notas')
   let markdown = $state(false)
   let falloCopia = $state(false)
 
-  let plantilla = $derived(PLANTILLAS[periodo][momento])
+  let plantilla = $derived(tema === 'ejercicios' ? EJERCICIOS_HOY : PLANTILLAS[tema][momento])
   let texto = $derived(aTexto(plantilla, markdown))
 
   function irA(f: typeof fase) {
@@ -53,14 +58,19 @@
       <legend>¿Qué te gustaría organizar?</legend>
       <div class="opciones">
         {#each PERIODOS as p (p.id)}
-          <label><input type="radio" name="periodo" value={p.id} bind:group={periodo} /><span>{p.nombre}</span></label>
+          <label><input type="radio" name="tema" value={p.id} bind:group={tema} /><span>{p.nombre}</span></label>
         {/each}
+        <label><input type="radio" name="tema" value="ejercicios" bind:group={tema} /><span>Mis ejercicios de hoy</span></label>
       </div>
-      <div class="opciones">
-        {#each MOMENTO_IDS as m (m)}
-          <label><input type="radio" name="momento" value={m} bind:group={momento} /><span>{MOMENTOS[periodo][m]}</span></label>
-        {/each}
-      </div>
+      {#if tema !== 'ejercicios'}
+        <div class="opciones">
+          {#each MOMENTO_IDS as m (m)}
+            <label><input type="radio" name="momento" value={m} bind:group={momento} /><span>{MOMENTOS[tema][m]}</span></label>
+          {/each}
+        </div>
+      {:else}
+        <p class="nota">¿No sabes por cuáles empezar? Mira <a href="#/guia">cómo entrenar</a>.</p>
+      {/if}
     </fieldset>
 
     <fieldset>
@@ -108,13 +118,16 @@
         {#if soporte === 'notas'}Pégala en tus notas y llénala con calma, cuando te apetezca.{:else}Llénala con calma, cuando te apetezca.{/if}
         Cambia, quita o deja en blanco lo que no te sirva.
       </p>
-      {#if momento === 'pasado'}
+      {#if tema === 'ejercicios'}
+        <p class="descripcion">Elige tus ejercicios antes de empezar. Anota cada uno al terminarlo, antes de salir de su resultado: por ahora la app no lo guarda.</p>
+      {:else if momento === 'pasado'}
         <p class="descripcion">Un recuento de pocas palabras también cuenta.</p>
-      {:else if periodo === 'dia'}
+      {:else if tema === 'dia'}
         <p class="descripcion">Si quieres, vuelve a ella por la noche para escribir el cierre.</p>
       {/if}
       <div class="botones">
         <a class="principal" href="#/">Ir a los ejercicios</a>
+        {#if tema === 'ejercicios'}<a class="secundario" href="#/guia">Ver cómo entrenar</a>{/if}
         <button class="secundario" onclick={() => irA('elegir')}>Ver otra plantilla</button>
       </div>
     </div>
@@ -139,6 +152,7 @@
   .opciones input:checked + span { background: var(--acento-claro); border-color: var(--acento); }
   .opciones input:focus-visible + span { outline: 2px solid var(--acento); outline-offset: 2px; }
   .nota { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--texto-suave); }
+  .nota a { color: var(--acento); }
   .cuando { margin: 2rem 0 0.8rem; color: var(--texto-suave); line-height: 1.5; }
 
   .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.5rem; }
@@ -150,7 +164,7 @@
   }
   .secundario {
     background: none; border: 1px solid var(--borde); border-radius: 999px; padding: 0.7rem 1.4rem;
-    font-size: 0.95rem; cursor: pointer;
+    font-size: 0.95rem; color: inherit; text-decoration: none; cursor: pointer;
   }
   .manual { margin-top: 1.2rem; }
   textarea {
