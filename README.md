@@ -41,6 +41,8 @@ npm run check    # verificación de tipos
 - `src/lib/sart/` — Todos menos el 3 (tarea SART: tocar con cada dígito, menos con uno)
   - `motor.ts`: límites de los ajustes, secuencia de dígitos, atribución de los toques y resumen
   - `PantallaSart.svelte`: ajustes → sesión → resultado · `Grafica.svelte`: tiempo de respuesta con los errores marcados
+- `src/lib/stroop/` — Color o palabra (tarea Stroop): `motor.ts` (colores, sesión, coste de interferencia) y `PantallaStroop.svelte`
+- `src/lib/nback/` — Pasos atrás (tarea N-Back, de posición, de letra o doble): `motor.ts` y `PantallaNBack.svelte`
 - `src/lib/cocina/` — La cocina: retirar cada plato en su punto, sazonarlo y retener una receta (una realización por vez)
   - `motor.ts`: límites de los ajustes, tiempos de los platos y estado de los fogones
   - `Sarten.svelte`: la figura · `sonido.ts`: chisporroteo de ambiente

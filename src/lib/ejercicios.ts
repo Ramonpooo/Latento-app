@@ -75,6 +75,10 @@ export const EJERCICIOS: Ejercicio[] = [
     capacidades: ['sostenida'], disponible: true,
   },
   {
+    id: 'color-palabra', nombre: 'Color o palabra', imagen: 'imagenes/color-palabra.svg',
+    capacidades: ['focalizada'], disponible: true,
+  },
+  {
     id: 'schulte', nombre: 'Tabla de Schulte', imagen: 'imagenes/schulte.svg',
     capacidades: ['focalizada'], disponible: true,
   },
@@ -88,6 +92,10 @@ export const EJERCICIOS: Ejercicio[] = [
   },
   {
     id: 'memoria-patrones', nombre: 'Memoria de patrones', imagen: 'imagenes/memoria-patrones.svg',
+    capacidades: ['memoria'], disponible: true,
+  },
+  {
+    id: 'pasos-atras', nombre: 'Pasos atrás', imagen: 'imagenes/pasos-atras.svg',
     capacidades: ['memoria'], disponible: true,
   },
   {

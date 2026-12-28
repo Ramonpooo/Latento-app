@@ -71,6 +71,14 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   final, salvo que se active el aviso: lo que se entrena es darse cuenta uno mismo y volver. Medidas: prohibidos
   frenados, números sin respuesta, tiempo medio y su variación (desviación estándar), y gráfica de la sesión.
 
+- **Color o palabra** (28 dic, pedida por Ramón; tarea Stroop): Latención focalizada. Se responde al color de la tinta (o a la
+  palabra). Medida: coste de interferencia = tiempo medio en conflicto − tiempo medio cuando coinciden (solo aciertos).
+- **Pasos atrás** (28 dic, pedida por Ramón; tarea N-Back): Memoria de trabajo. De 1 a 6 pasos; posición, letra o las dos a la
+  vez. Se dan las coincidencias detectadas y los toques de más.
+- Los dos siguen los criterios de siempre: ajustes manuales, sin niveles, una sola realización, errores al final salvo que se
+  active el aviso. **Nombres propuestos por Claude, pendientes de que Ramón los confirme.**
+- **Siguiente paso** (28 dic): Ramón y sus amigos usarán la app; los próximos ajustes saldrán de sus comentarios.
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.
