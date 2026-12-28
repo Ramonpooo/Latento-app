@@ -4,8 +4,11 @@
   // Las respuestas se devuelven como índice en el orden ORIGINAL de `opciones`.
   import type { Pregunta } from './textos'
 
-  let { preguntas, alTerminar }: { preguntas: Pregunta[]; alTerminar: (respuestas: number[]) => void } =
-    $props()
+  let { preguntas, alTerminar, marca = 'Lectura' }: {
+    preguntas: Pregunta[]
+    alTerminar: (respuestas: number[]) => void
+    marca?: string
+  } = $props()
 
   let i = $state(0)
   let respuestas: number[] = []
@@ -29,7 +32,7 @@
   let p = $derived(preguntas[i])
 </script>
 
-<p class="marca">Lectura · Preguntas</p>
+<p class="marca">{marca} · Preguntas</p>
 <p class="progreso">Pregunta {i + 1} de {preguntas.length}</p>
 <div class="barra"><div style:width="{(100 * i) / preguntas.length}%"></div></div>
 

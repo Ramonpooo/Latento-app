@@ -43,6 +43,16 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
 - **Etiqueta «Memoria de trabajo»** (28 dic, aprobada por Ramón): quinta capacidad, aparte de las cuatro latencias, que
   siguen siendo un grupo cerrado sobre la atención. Por eso no lleva la palabra «Latención».
 
+- **La cocina** (28 dic, especificación de Ramón): Latención dividida. Todo se ajusta a mano, sin niveles, y cada parte se
+  puede apagar por separado. Ambientación inicial que se puede saltar. Tres tareas a la vez:
+  - **Sartenes** (1–8): se retira cada plato en su punto. Lo quemado se cuenta y entra otro, sin cortar la partida.
+  - **Sazón** (0–7 ingredientes por plato, de 1–7 disponibles en el estante): se toca un frasco y luego la sartén; sin frasco en la mano, se retira. Un plato
+    está al 100 % si sale en su punto y con todos sus ingredientes; si falta alguno, cuenta en proporción.
+  - **Receta** leída, escuchada (voz del navegador) o ambas: a propósito, no tiene relación con los platos. La partida dura
+    lo que dura la receta. Al final, preguntas (1–10). Velocidad y cantidad de detalles ajustables.
+  El chisporroteo es solo ambiente: no avisa de nada. Las 6 recetas las escribió Claude; **pendiente de que Ramón las revise**.
+  Idea para más adelante: ocultar los ingredientes que faltan, para tener que recordarlos.
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.
@@ -71,8 +81,23 @@ sin proponer diseños propios salvo que se le pregunte.
 
 ## Pendiente
 
+- **Fundamentos: investigar más sobre la memoria de trabajo** y añadirla a
+  `../ManifiestoYfundamentos/RefuerzoCognitivo/refuerzo-cognitivo.tex` (idea de Ramón, 28 dic). Posible enfoque:
+  «Atención y memoria», como complemento de las cuatro latencias. Hoy el documento solo la menciona de paso.
+  Puntos por aclarar: relación entre atención y memoria de trabajo; diferencia con la memoria a corto plazo
+  (repetir igual frente a responder al revés u ordenar); qué mejora de verdad al entrenarla y cuánto se transfiere.
 - Especificaciones de los ejercicios (las dará Ramón).
-- Imágenes para Movimiento consciente y Cognición y matemáticas (los demás ya tienen).
+- *Movimiento consciente* y *Cognición y matemáticas* **no aparecen en el menú de esta primera versión** (decisión de
+  Ramón, 28 dic). Para volver a mostrarlos, añadirlos a la lista de `src/lib/ejercicios.ts`.
+- **Movimiento consciente** (aplazado, 28 dic): lo diseñarán a detalle Laila y Ramón. Intención de Ramón: que trabaje
+  la Latención dividida. Ideas de partida propuestas por Claude, **sin decidir**:
+  - «Capas»: marcar el paso → sumar un gesto lento de brazos → contar las notas agudas sin dejar de moverse →
+    al final, decir cuántas y qué parte se perdió. Consigna: sentirlo todo como un solo movimiento.
+  - Límite técnico: la app guía el cuerpo, pero no lo ve; solo mide lo que se toca o se responde en pantalla.
+  - Prever una versión sentada, para personas con dificultades de equilibrio.
+  - Por decidir: ¿lento y sentido, o rítmico y coordinado? ¿Basta con lo que cuente la persona o se mide algo?
+- **Cognición y matemáticas** (aplazado, 28 dic): lo diseñarán a detalle Laila y Ramón. Aún sin ideas concretas; punto de
+  partida en los fundamentos, sección «Cognición y matemáticas».
 - Laterespiración: guardar la respuesta de la escala 1–5 (necesita persistencia local); sonidos de Laila.
 - Lectura: textos del banco aprobados por Ramón (6 dic). Siguiente: calcular el nivel lector y sugerir
   velocidad/complejidad cómoda y retadora (necesita guardar resultados).

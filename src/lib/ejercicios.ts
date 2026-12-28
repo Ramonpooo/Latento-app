@@ -73,8 +73,10 @@ export const EJERCICIOS: Ejercicio[] = [
     id: 'memoria-numeros', nombre: 'Memoria de números', imagen: 'imagenes/memoria-numeros.svg',
     capacidades: ['memoria'], disponible: true,
   },
-  { id: 'movimiento', nombre: 'Movimiento consciente', disponible: false },
-  { id: 'matematicas', nombre: 'Cognición y matemáticas', disponible: false },
+  {
+    id: 'cocina', nombre: 'La cocina', imagen: 'imagenes/cocina.svg',
+    capacidades: ['dividida'], disponible: true,
+  },
 ]
 
 export const buscar = (id: string) =>
