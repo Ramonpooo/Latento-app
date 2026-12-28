@@ -38,6 +38,9 @@ npm run check    # verificación de tipos
   - `motor.ts`: límites de los ajustes (cifras, tiempos, esperas), número al azar y corrección
   - `PantallaMemoria.svelte`: ajustes → número → espera → respuesta → resultado
   - `PantallaPatrones.svelte`: lo mismo, con cuadrados encendidos en una malla · `reloj.ts`: esperas medidas en fotogramas
+- `src/lib/sart/` — Todos menos el 3 (tarea SART: tocar con cada dígito, menos con uno)
+  - `motor.ts`: límites de los ajustes, secuencia de dígitos, atribución de los toques y resumen
+  - `PantallaSart.svelte`: ajustes → sesión → resultado · `Grafica.svelte`: tiempo de respuesta con los errores marcados
 - `src/lib/cocina/` — La cocina: retirar cada plato en su punto, sazonarlo y retener una receta (una realización por vez)
   - `motor.ts`: límites de los ajustes, tiempos de los platos y estado de los fogones
   - `Sarten.svelte`: la figura · `sonido.ts`: chisporroteo de ambiente

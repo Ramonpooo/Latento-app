@@ -66,6 +66,11 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   espera elegida. Mismos criterios que Memoria de números: ajustes manuales, sin niveles, una sola realización y
   solución al final. Ajustes: malla de 2×2 a 8×8, cuadrados encendidos, 0,1–60 s en pantalla, 0–60 s de espera.
 
+- **Todos menos el 3** (28 dic, aprobada por Ramón; tarea SART): Latención sostenida. Se toca con cada dígito, menos con el
+  prohibido (se puede elegir cuál). Ajustes manuales, sin niveles, una sola realización. Los errores se muestran solo al
+  final, salvo que se active el aviso: lo que se entrena es darse cuenta uno mismo y volver. Medidas: prohibidos
+  frenados, números sin respuesta, tiempo medio y su variación (desviación estándar), y gráfica de la sesión.
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.
@@ -92,6 +97,19 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
 
 **Ramón define los ejercicios y sus características.** Claude los programa tal como se los pidan,
 sin proponer diseños propios salvo que se le pregunte.
+
+## Referencias para ejercicios futuros
+
+- **Focus Pro** — https://www.adhdfocuspro.com/es (elegida por Ramón, 28 dic). Ejercicios clásicos de psicología cognitiva,
+  con seguimiento del progreso. Sirve de inspiración: las tareas son conocidas, pero textos, imágenes y diseño son suyos.
+  Correspondencia orientativa con nuestras etiquetas (propuesta por Claude):
+  - Focalizada: Stroop, Flanker, Simon, Schulte hexagonal (Schulte ya la tenemos).
+  - Sostenida: CPT (rendimiento continuo), SART (pulsar con cada dígito menos con el 3), tiempo de reacción.
+  - Alternante: Task Switching, WCST (clasificar cartas cuando cambia la regla).
+  - Dividida: MOT (seguir varios objetos en movimiento).
+  - Memoria de trabajo: N-Back, Corsi (cubos en secuencia), Digit Span (parecido a Memoria de números).
+  - Sin etiqueta nuestra: inhibición (Go/No-Go, señal de stop), planificación (Torre de Londres, rotación mental),
+    ritmo y percepción del tiempo.
 
 ## Pendiente
 

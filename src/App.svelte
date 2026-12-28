@@ -9,6 +9,7 @@
   import PantallaSchulte from './lib/schulte/PantallaSchulte.svelte'
   import PantallaMemoria from './lib/memoria/PantallaMemoria.svelte'
   import PantallaPatrones from './lib/memoria/PantallaPatrones.svelte'
+  import PantallaSart from './lib/sart/PantallaSart.svelte'
   import PantallaCocina from './lib/cocina/PantallaCocina.svelte'
   import { buscar } from './lib/ejercicios'
 
@@ -43,6 +44,8 @@
   <PantallaMemoria />
 {:else if ruta === 'ejercicio/memoria-patrones'}
   <PantallaPatrones />
+{:else if ruta === 'ejercicio/todos-menos-uno'}
+  <PantallaSart />
 {:else if ruta === 'ejercicio/cocina'}
   <PantallaCocina />
 {:else if ejercicio}

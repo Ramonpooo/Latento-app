@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Todos menos el 3">
+  <rect width="120" height="120" fill="#e5f2f0"/>
+  <g font-family="system-ui, sans-serif" font-weight="600" text-anchor="middle" fill="#1f5c56">
+    <text x="22" y="69" font-size="24" opacity="0.5">7</text>
+    <text x="98" y="69" font-size="24" opacity="0.5">5</text>
+    <text x="60" y="76" font-size="46">3</text>
+  </g>
+  <circle cx="60" cy="60" r="29" fill="none" stroke="#b8643a" stroke-width="5"/>
+  <path d="M39.5 80.5L80.5 39.5" stroke="#b8643a" stroke-width="5"/>
+</svg>

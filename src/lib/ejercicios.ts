@@ -71,6 +71,10 @@ export const EJERCICIOS: Ejercicio[] = [
     capacidades: ['focalizada', 'sostenida'], disponible: true,
   },
   {
+    id: 'todos-menos-uno', nombre: 'Todos menos el 3', imagen: 'imagenes/todos-menos-uno.svg',
+    capacidades: ['sostenida'], disponible: true,
+  },
+  {
     id: 'schulte', nombre: 'Tabla de Schulte', imagen: 'imagenes/schulte.svg',
     capacidades: ['focalizada'], disponible: true,
   },
