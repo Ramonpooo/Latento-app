@@ -140,7 +140,7 @@
         ? 'Encuentra los números en orden, lo más rápido que puedas.'
         : 'Encuentra dos series de números a la vez, alternando los colores.'}
     </p>
-    <div class="etiquetas"><Etiquetas latencias={ejercicio.latencias} nombres /></div>
+    <div class="etiquetas"><Etiquetas capacidades={ejercicio.capacidades} nombres /></div>
 
     <section class="ajustes">
       {@render opciones('Nivel', NIVELES[modo].map((n, i) => ({

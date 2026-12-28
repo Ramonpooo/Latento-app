@@ -1,11 +1,11 @@
 <script lang="ts">
-  // Etiquetas de un ejercicio: los iconos de las latencias que trabaja.
-  // Con `nombres`, cada icono lleva al lado el nombre de la latencia.
-  import { LATENCIAS, type Latencia } from './ejercicios'
+  // Etiquetas de un ejercicio: los iconos de las capacidades que trabaja.
+  // Con `nombres`, cada icono lleva al lado el nombre de la capacidad.
+  import { CAPACIDADES, type Capacidad } from './ejercicios'
 
-  let { latencias = [], nombres = false }: { latencias?: Latencia[]; nombres?: boolean } = $props()
+  let { capacidades = [], nombres = false }: { capacidades?: Capacidad[]; nombres?: boolean } = $props()
 
-  let visibles = $derived(LATENCIAS.filter((l) => latencias.includes(l.id)))
+  let visibles = $derived(CAPACIDADES.filter((l) => capacidades.includes(l.id)))
 </script>
 
 {#if visibles.length}

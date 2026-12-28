@@ -35,6 +35,14 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   el error y se sigue. Coste de cambio = tiempo alternando − tiempo de una tabla previa con las mismas fichas sin
   alternar (se puede desactivar). Aparcado: varias tablas en serie (sostenida) y doble tarea con sonidos (dividida).
 
+- **Memoria de números** (28 dic, especificación de Ramón): un número aparece un tiempo limitado y se escribe de memoria.
+  Todo se ajusta a mano, **sin niveles ni indicar si es básico o avanzado** (vendrá después), y es **una sola
+  realización**, sin encadenar rondas. Al terminar se muestra el número correcto. Ajustes: 1–30 cifras, todo a la vez
+  o cifra por cifra, 0,1–60 s en pantalla, 0–60 s de espera, responder igual / al revés / de menor a mayor.
+  Etiqueta: memoria de trabajo.
+- **Etiqueta «Memoria de trabajo»** (28 dic, aprobada por Ramón): quinta capacidad, aparte de las cuatro latencias, que
+  siguen siendo un grupo cerrado sobre la atención. Por eso no lleva la palabra «Latención».
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.

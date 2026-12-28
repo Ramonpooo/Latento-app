@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Memoria de números">
+  <rect width="120" height="120" fill="#e8eef8"/>
+  <g font-family="system-ui, sans-serif" font-size="26" font-weight="600" text-anchor="middle" fill="#2b4f8c">
+    <text x="24" y="69">4</text>
+    <text x="48" y="69" opacity="0.7">9</text>
+    <text x="72" y="69" opacity="0.4">2</text>
+    <text x="96" y="69" opacity="0.15">7</text>
+  </g>
+  <g stroke="#2b4f8c" stroke-width="3" stroke-linecap="round">
+    <path d="M16 80h16M40 80h16M64 80h16M88 80h16"/>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
 <script lang="ts">
-  // Menú de ejercicios: Laterespiración destacada arriba, la leyenda de las latencias
+  // Menú de ejercicios: Laterespiración destacada arriba, la leyenda de las capacidades
   // y una cuadrícula de cuadros debajo, cada uno con los iconos de lo que trabaja.
   import { onDestroy } from 'svelte'
-  import { RESPIRACION, EJERCICIOS, LATENCIAS, type Ejercicio } from '../ejercicios'
+  import { RESPIRACION, EJERCICIOS, CAPACIDADES, type Ejercicio } from '../ejercicios'
   import Etiquetas from '../Etiquetas.svelte'
   import Ondas from '../respiracion/Ondas.svelte'
   import { llenadoLibre } from '../respiracion/guion'
@@ -31,16 +31,16 @@
     <div class="texto">
       <p class="sugerencia">Te sugerimos empezar aquí</p>
       <h2>{RESPIRACION.nombre}</h2>
-      <div class="etiquetas-destacado"><Etiquetas latencias={RESPIRACION.latencias} nombres /></div>
+      <div class="etiquetas-destacado"><Etiquetas capacidades={RESPIRACION.capacidades} nombres /></div>
       <span class="ir">Comenzar →</span>
     </div>
   </a>
 
   <section class="leyenda" aria-labelledby="titulo-leyenda">
     <h2 id="titulo-leyenda">Qué trabaja cada ejercicio</h2>
-    <p>Estos iconos indican las capacidades de atención que entrenas en cada uno.</p>
+    <p>Estos iconos indican las capacidades que entrenas en cada uno.</p>
     <ul>
-      {#each LATENCIAS as l (l.id)}
+      {#each CAPACIDADES as l (l.id)}
         <li>
           <img src={l.icono} alt="" />
           <div><b>{l.nombre}</b><span>{l.leyenda}</span></div>
@@ -59,7 +59,7 @@
           <span class="nombre">
             {e.nombre}
           </span>
-          <div class="etiquetas"><Etiquetas latencias={e.latencias} /></div>
+          <div class="etiquetas"><Etiquetas capacidades={e.capacidades} /></div>
         </a>
       </li>
     {/each}

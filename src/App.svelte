@@ -6,6 +6,7 @@
   import EnConstruccion from './lib/pantallas/EnConstruccion.svelte'
   import PantallaLectura from './lib/lectura/PantallaLectura.svelte'
   import PantallaSchulte from './lib/schulte/PantallaSchulte.svelte'
+  import PantallaMemoria from './lib/memoria/PantallaMemoria.svelte'
   import { buscar } from './lib/ejercicios'
 
   const leer = () => location.hash.replace(/^#\/?/, '')
@@ -33,6 +34,8 @@
   <PantallaSchulte modo="clasica" />
 {:else if ruta === 'ejercicio/schulte-alternante'}
   <PantallaSchulte modo="alternante" />
+{:else if ruta === 'ejercicio/memoria-numeros'}
+  <PantallaMemoria />
 {:else if ejercicio}
   <EnConstruccion {ejercicio} />
 {:else}

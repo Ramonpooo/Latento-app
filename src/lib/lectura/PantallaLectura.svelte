@@ -150,7 +150,7 @@
     <p class="sub">
       {palabras.length} palabras{modo === 'fijo' ? ` · unos ${mmss((palabras.length * 60) / ppm)} a esta velocidad` : ''}
     </p>
-    <div class="etiquetas"><Etiquetas latencias={ejercicio.latencias} nombres /></div>
+    <div class="etiquetas"><Etiquetas capacidades={ejercicio.capacidades} nombres /></div>
 
     <section class="ajustes">
       <SelectorTexto bind:dificultad bind:longitud />

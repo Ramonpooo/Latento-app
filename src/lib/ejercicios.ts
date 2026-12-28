@@ -4,15 +4,16 @@
 // Los nombres siguen el documento de fundamentos (sin números: decisión de Ramón, 6 dic)
 // (../ManifiestoYfundamentos/RefuerzoCognitivo/refuerzo-cognitivo.tex).
 // `imagen`: ruta a una imagen en public/ (sin imagen: se muestra el espacio reservado).
-// `latencias`: capacidades que trabaja el ejercicio; se muestran como iconos (ver LATENCIAS).
+// `capacidades`: capacidades que trabaja el ejercicio; se muestran como iconos (ver CAPACIDADES).
 // `disponible`: false = el cuadro aparece, pero lleva a la pantalla "en construcción".
 
-// Las cuatro latencias no son ejercicios: son las etiquetas de los ejercicios.
-// Iconos: los mismos que la ficha del sitio (sitio-web/assets/iconos/).
-export type Latencia = 'focalizada' | 'sostenida' | 'alternante' | 'dividida'
+// Las capacidades no son ejercicios: son las etiquetas de los ejercicios.
+// Son las cuatro latencias (atención) y, aparte, la memoria de trabajo.
+// Iconos de las latencias: los mismos que la ficha del sitio (sitio-web/assets/iconos/).
+export type Capacidad = 'focalizada' | 'sostenida' | 'alternante' | 'dividida' | 'memoria'
 
 // El orden de esta lista es el orden de la leyenda y de las etiquetas.
-export const LATENCIAS: { id: Latencia; nombre: string; leyenda: string; icono: string }[] = [
+export const CAPACIDADES: { id: Capacidad; nombre: string; leyenda: string; icono: string }[] = [
   {
     id: 'focalizada', nombre: 'Latención focalizada', icono: 'imagenes/atencion-focalizada.svg',
     leyenda: 'Mantener un único foco a pesar de los estímulos que compiten por tu atención.',
@@ -29,13 +30,17 @@ export const LATENCIAS: { id: Latencia; nombre: string; leyenda: string; icono: 
     id: 'dividida', nombre: 'Latención dividida', icono: 'imagenes/atencion-dividida.svg',
     leyenda: 'Mantener una atención global en varias tareas a la vez.',
   },
+  {
+    id: 'memoria', nombre: 'Memoria de trabajo', icono: 'imagenes/memoria-trabajo.svg',
+    leyenda: 'Retener información en la mente y trabajar con ella.',
+  },
 ]
 
 export interface Ejercicio {
   id: string
   nombre: string
   imagen?: string
-  latencias?: Latencia[]
+  capacidades?: Capacidad[]
   disponible: boolean
 }
 
@@ -43,26 +48,30 @@ export interface Ejercicio {
 export const RESPIRACION: Ejercicio = {
   id: 'respiracion',
   nombre: 'Laterespiración',
-  latencias: ['sostenida'],
+  capacidades: ['sostenida'],
   disponible: true,
 }
 
 export const EJERCICIOS: Ejercicio[] = [
   {
     id: 'lectura', nombre: 'Lectura a velocidad impuesta', imagen: 'imagenes/lectura.jpg',
-    latencias: ['focalizada', 'sostenida'], disponible: true,
+    capacidades: ['focalizada', 'sostenida'], disponible: true,
   },
   {
     id: 'lectura-libre', nombre: 'Lectura a tu ritmo', imagen: 'imagenes/lectura.jpg',
-    latencias: ['focalizada', 'sostenida'], disponible: true,
+    capacidades: ['focalizada', 'sostenida'], disponible: true,
   },
   {
     id: 'schulte', nombre: 'Tabla de Schulte', imagen: 'imagenes/schulte.svg',
-    latencias: ['focalizada'], disponible: true,
+    capacidades: ['focalizada'], disponible: true,
   },
   {
     id: 'schulte-alternante', nombre: 'Tabla de Schulte alternante', imagen: 'imagenes/schulte-alternante.svg',
-    latencias: ['alternante'], disponible: true,
+    capacidades: ['alternante'], disponible: true,
+  },
+  {
+    id: 'memoria-numeros', nombre: 'Memoria de números', imagen: 'imagenes/memoria-numeros.svg',
+    capacidades: ['memoria'], disponible: true,
   },
   { id: 'movimiento', nombre: 'Movimiento consciente', disponible: false },
   { id: 'matematicas', nombre: 'Cognición y matemáticas', disponible: false },

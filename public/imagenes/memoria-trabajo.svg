@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Memoria de trabajo">
+  <rect width="120" height="120" fill="#f8efd6"/>
+  <g fill="none" stroke="#7a5a10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 28 H30 V92 H42"/>
+    <path d="M78 28 H90 V92 H78"/>
+  </g>
+  <rect x="50" y="34" width="20" height="14" rx="4" fill="#b88a1e" opacity="0.4"/>
+  <rect x="50" y="53" width="20" height="14" rx="4" fill="#b88a1e" opacity="0.7"/>
+  <rect x="50" y="72" width="20" height="14" rx="4" fill="#b88a1e"/>
+</svg>

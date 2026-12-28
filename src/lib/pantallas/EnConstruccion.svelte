@@ -10,7 +10,7 @@
 <main>
   <Volver />
   <h1>{ejercicio.nombre}</h1>
-  <Etiquetas latencias={ejercicio.latencias} nombres />
+  <Etiquetas capacidades={ejercicio.capacidades} nombres />
   <p>Este ejercicio todavía está en construcción.</p>
 </main>
 
