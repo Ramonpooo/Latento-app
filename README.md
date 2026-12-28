@@ -51,10 +51,10 @@ Estado, decisiones y pendientes de desarrollo: [`NOTAS-DESARROLLO.md`](NOTAS-DES
 
 | Proyecto | Qué es | Repositorio GitHub | Carpeta local | Dirección pública |
 |---|---|---|---|---|
-| **Página personal** | CV, apuntes, investigación, simulaciones, clases particulares | [`Ramonpooo/pagina-personal-ramon`](https://github.com/Ramonpooo/pagina-personal-ramon) | `~/Documentos/Personal/ClaudeLab/pagina-personal-ramon` | https://ramonpooo.github.io/pagina-personal-ramon/ |
-| **Latento · sitio web** | Espacio de autodescubrimiento sobre atención/TDAH, fundamentos, el programa | [`Ramonpooo/Latento`](https://github.com/Ramonpooo/Latento) | `~/Documentos/Personal/TDCCP/sitio-web` | https://ramonpooo.github.io/Latento/ |
-| **Latento · app** | App de entrenamiento autónomo (refuerzo cognitivo): Laterespiración, ejercicios… | [`Ramonpooo/Latento-app`](https://github.com/Ramonpooo/Latento-app) | `~/Documentos/Personal/TDCCP/latento-app` | https://ramonpooo.github.io/Latento-app/ |
-| Latento · documentos | Manifiesto, fundamentos en LaTeX, Latendario, notas de investigación | *(no está en git)* | `~/Documentos/Personal/TDCCP/` (resto de carpetas) | — |
+| **Página personal** | CV, apuntes, investigación, simulaciones, clases particulares | [`Ramonpooo/pagina-personal-ramon`](https://github.com/Ramonpooo/pagina-personal-ramon) | `~/Documentos/SecondBrain/Projects/pagina-personal-ramon` | https://ramonpooo.github.io/pagina-personal-ramon/ |
+| **Latento · sitio web** | Espacio de autodescubrimiento sobre atención/TDAH, fundamentos, el programa | [`Ramonpooo/Latento`](https://github.com/Ramonpooo/Latento) | `~/Documentos/SecondBrain/Projects/TDCCP/sitio-web` | https://ramonpooo.github.io/Latento/ |
+| **Latento · app** | App de entrenamiento autónomo (refuerzo cognitivo): Laterespiración, ejercicios… | [`Ramonpooo/Latento-app`](https://github.com/Ramonpooo/Latento-app) | `~/Documentos/SecondBrain/Projects/TDCCP/latento-app` | https://ramonpooo.github.io/Latento-app/ |
+| Latento · documentos | Manifiesto, fundamentos en LaTeX, Latendario, notas de investigación | *(no está en git)* | `~/Documentos/SecondBrain/Projects/TDCCP/` (resto de carpetas) | — |
 
 ```
                  ramonpooo.github.io   (dominio de GitHub Pages de la cuenta Ramonpooo)
@@ -63,9 +63,9 @@ Estado, decisiones y pendientes de desarrollo: [`NOTAS-DESARROLLO.md`](NOTAS-DES
      ┌───────────┴────────────────┬────────────────────────────┐
      │                            │                            │
  /pagina-personal-ramon/      /Latento/                   /Latento-app/
- Página personal  ◄─────────► Sitio de Latento  ◄───────────  App de Latento
+ Página personal  ◄─────────► Sitio de Latento  ───────────►  App de Latento
  (HTML estático)   enlaces    (HTML estático)     enlaces     (Svelte + Vite)
-                   cruzados                       (por hacer)
+                   cruzados                       (vuelta: por hacer)
 ```
 
 ### ¿Por qué parecen "la misma página"?
@@ -81,8 +81,9 @@ cruzados. Nada más depende de que vivan bajo el mismo dominio.
 - **Página personal → Latento**: enlace "Proyecto Latento" en el menú de todas las páginas
   y tarjeta en la portada (`index.html`, sección `#latento`).
 - **Latento → página personal**: enlace en el pie de todas las páginas y en `proyecto.html` (equipo).
-- **App → Latento**: la app es independiente pero debe enlazar al sitio, y el sitio a la app
-  (enlaces aún por hacer). Comparten paleta de colores (`sitio-web/assets/style.css` ↔ `latento-app/src/app.css`).
+- **Latento → app**: enlace "Ejercicios" en el menú de todas las páginas y destacado en la portada.
+- **App → Latento**: la app es independiente pero debe enlazar al sitio
+  (enlace aún por hacer). Comparten paleta de colores (`sitio-web/assets/style.css` ↔ `latento-app/src/app.css`).
 - **Fundamentos → sitio y app**: los documentos LaTeX de `TDCCP/ManifiestoYfundamentos/`
   son la fuente del contenido teórico de ambos.
 
