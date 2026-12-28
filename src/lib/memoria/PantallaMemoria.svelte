@@ -10,6 +10,7 @@
     CIFRAS_MAX, TIEMPOS, ESPERAS, HUECO, INICIALES,
     crearNumero, respuestaCorrecta, enSuSitio, seg, type Ajustes, type Orden,
   } from './motor'
+  import { crearReloj } from './reloj'
 
   const ejercicio = buscar('memoria-numeros')!
 
@@ -24,18 +25,8 @@
   let aciertos = $derived(enSuSitio(respuesta, correcta))
 
   // ── Secuencia de pantallas ─────────────────────────────
-  // Se mide en fotogramas, para que los tiempos muy cortos sean fieles.
-  let raf = 0
-  function esperar(segundos: number, despues: () => void) {
-    cancelAnimationFrame(raf)
-    // Instante del fotograma en curso: el mismo en que se pinta el cambio.
-    const t0 = Number(document.timeline.currentTime)
-    raf = requestAnimationFrame(function paso(ahora) {
-      if (ahora - t0 >= segundos * 1000 - 4) despues()
-      else raf = requestAnimationFrame(paso)
-    })
-  }
-  onDestroy(() => cancelAnimationFrame(raf))
+  const { esperar, parar } = crearReloj()
+  onDestroy(parar)
 
   function comenzar() {
     numero = crearNumero(ajustes.cifras)
@@ -69,7 +60,7 @@
   }
 
   function salir() {
-    cancelAnimationFrame(raf)
+    parar()
     fase = 'ajustes'
   }
 

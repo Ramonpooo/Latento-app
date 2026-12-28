@@ -83,6 +83,10 @@ export const EJERCICIOS: Ejercicio[] = [
     capacidades: ['memoria'], disponible: true,
   },
   {
+    id: 'memoria-patrones', nombre: 'Memoria de patrones', imagen: 'imagenes/memoria-patrones.svg',
+    capacidades: ['memoria'], disponible: true,
+  },
+  {
     id: 'cocina', nombre: 'La cocina', imagen: 'imagenes/cocina.svg',
     capacidades: ['dividida'], disponible: true,
   },

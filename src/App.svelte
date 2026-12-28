@@ -8,6 +8,7 @@
   import PantallaLectura from './lib/lectura/PantallaLectura.svelte'
   import PantallaSchulte from './lib/schulte/PantallaSchulte.svelte'
   import PantallaMemoria from './lib/memoria/PantallaMemoria.svelte'
+  import PantallaPatrones from './lib/memoria/PantallaPatrones.svelte'
   import PantallaCocina from './lib/cocina/PantallaCocina.svelte'
   import { buscar } from './lib/ejercicios'
 
@@ -40,6 +41,8 @@
   <PantallaSchulte modo="alternante" />
 {:else if ruta === 'ejercicio/memoria-numeros'}
   <PantallaMemoria />
+{:else if ruta === 'ejercicio/memoria-patrones'}
+  <PantallaPatrones />
 {:else if ruta === 'ejercicio/cocina'}
   <PantallaCocina />
 {:else if ejercicio}

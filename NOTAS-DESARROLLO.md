@@ -62,6 +62,10 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   Más adelante: plan de entrenamiento personalizado con registro de los días en que se llenó la libreta y se hicieron
   los ejercicios (necesita persistencia local).
 
+- **Memoria de patrones** (28 dic, especificación de Ramón): se encienden cuadrados de una malla y se reproducen tras una
+  espera elegida. Mismos criterios que Memoria de números: ajustes manuales, sin niveles, una sola realización y
+  solución al final. Ajustes: malla de 2×2 a 8×8, cuadrados encendidos, 0,1–60 s en pantalla, 0–60 s de espera.
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.

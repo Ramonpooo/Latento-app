@@ -34,9 +34,10 @@ npm run check    # verificación de tipos
 - `src/lib/schulte/` — Tabla de Schulte y Tabla de Schulte alternante (mismo componente, prop `modo`)
   - `motor.ts`: **los 4 niveles de cada ejercicio** (`NIVELES`), secuencias y colocación de las fichas
   - `PantallaSchulte.svelte`: ajustes → instrucción → tabla → resultado (el tiempo solo se ve al final)
-- `src/lib/memoria/` — Memoria de números (una sola realización por vez)
+- `src/lib/memoria/` — Memoria de números y Memoria de patrones (una sola realización por vez)
   - `motor.ts`: límites de los ajustes (cifras, tiempos, esperas), número al azar y corrección
   - `PantallaMemoria.svelte`: ajustes → número → espera → respuesta → resultado
+  - `PantallaPatrones.svelte`: lo mismo, con cuadrados encendidos en una malla · `reloj.ts`: esperas medidas en fotogramas
 - `src/lib/cocina/` — La cocina: retirar cada plato en su punto, sazonarlo y retener una receta (una realización por vez)
   - `motor.ts`: límites de los ajustes, tiempos de los platos y estado de los fogones
   - `Sarten.svelte`: la figura · `sonido.ts`: chisporroteo de ambiente
