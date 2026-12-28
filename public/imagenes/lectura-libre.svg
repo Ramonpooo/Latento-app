@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Lectura a tu ritmo">
+  <rect width="120" height="120" fill="#e5f2f0"/>
+  <g fill="#fff" stroke="#1f5c56" stroke-width="4" stroke-linejoin="round">
+    <path d="M60 40Q42 28 20 32V78Q42 74 60 86Z"/>
+    <path d="M60 40Q78 28 100 32V78Q78 74 60 86Z"/>
+  </g>
+  <path d="M30 45q11-1 20 4M30 56q11-1 20 4" fill="none" stroke="#2f7d76" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+  <circle cx="81" cy="55" r="11" fill="none" stroke="#2f7d76" stroke-width="3" opacity="0.45"/>
+  <circle cx="81" cy="55" r="5" fill="#2f7d76"/>
+  <path d="M36 101q6-6 12 0t12 0 12 0 12 0" fill="none" stroke="#2f7d76" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

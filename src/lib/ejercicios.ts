@@ -52,13 +52,22 @@ export const RESPIRACION: Ejercicio = {
   disponible: true,
 }
 
+// Segunda actividad sugerida al inicio de la sesión, debajo de Laterespiración.
+// No es un ejercicio y por eso no lleva capacidades. Nombre provisional (antes, Latendario).
+export const LIBRETA: Ejercicio = {
+  id: 'libreta',
+  nombre: 'Tu libreta',
+  imagen: 'imagenes/libreta.svg',
+  disponible: true,
+}
+
 export const EJERCICIOS: Ejercicio[] = [
   {
-    id: 'lectura', nombre: 'Lectura a velocidad impuesta', imagen: 'imagenes/lectura.jpg',
+    id: 'lectura', nombre: 'Lectura a velocidad impuesta', imagen: 'imagenes/lectura-impuesta.svg',
     capacidades: ['focalizada', 'sostenida'], disponible: true,
   },
   {
-    id: 'lectura-libre', nombre: 'Lectura a tu ritmo', imagen: 'imagenes/lectura.jpg',
+    id: 'lectura-libre', nombre: 'Lectura a tu ritmo', imagen: 'imagenes/lectura-libre.svg',
     capacidades: ['focalizada', 'sostenida'], disponible: true,
   },
   {

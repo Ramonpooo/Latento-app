@@ -14,13 +14,13 @@ npm run check    # verificación de tipos
 
 ## Estructura
 
-- `src/App.svelte` — navegación por hash: `#/` menú, `#/respiracion`, `#/ejercicio/<id>`
+- `src/App.svelte` — navegación por hash: `#/` menú, `#/respiracion`, `#/libreta`, `#/ejercicio/<id>`
 - `src/lib/ejercicios.ts` — **catálogo del menú**: nombre, imagen, capacidades que trabaja y si está disponible.
   También define las capacidades (`CAPACIDADES`: nombre, leyenda, icono): las cuatro latencias y la memoria
   de trabajo. Son etiquetas, no ejercicios.
   Para añadir o quitar un ejercicio, editar solo esta lista.
 - `src/lib/Etiquetas.svelte` — iconos de las capacidades de un ejercicio (con o sin nombre)
-- `src/lib/menu/Menu.svelte` — menú: Laterespiración destacada arriba + leyenda de capacidades + cuadrícula de ejercicios
+- `src/lib/menu/Menu.svelte` — menú: Laterespiración y Tu libreta destacadas arriba + leyenda de capacidades + cuadrícula de ejercicios
 - `src/lib/pantallas/` — `EnConstruccion.svelte` (ejercicios aún no programados), `Volver.svelte`
 - `src/lib/lectura/` — 00 · Lectura, en dos modos (mismo componente, prop `modo`)
   - `PantallaLectura.svelte`: ajustes → lectura en pantalla negra, una línea → cuestionario → resultado.
@@ -49,6 +49,9 @@ npm run check    # verificación de tipos
   - `PantallaRespiracion.svelte`: ajustes (ritmo con vista previa) → sesión guiada → pregunta 1–5 → ¿otra vez?
   - `Ondas.svelte`: la figura (anillos SVG; recibe `v` = llenado 0..1 y `t`)
   - `sonido.ts`: tono suave que sigue la respiración (ojos cerrados) y campanita final
+- `src/lib/libreta/` — Tu libreta: plantillas para organizar el día, la semana o el mes (actividad de inicio, no ejercicio)
+  - `plantillas.ts`: **las seis plantillas** (día, semana y mes × «ahora» y «ya pasó») y su versión en texto para copiar
+  - `Hoja.svelte`: la plantilla dibujada como hoja · `PantallaLibreta.svelte`: elegir → copiar → invitación a llenarla
 - Imágenes de los ejercicios: ponerlas en `public/` y escribir la ruta en `imagen` dentro de `ejercicios.ts`
 
 ## Publicación

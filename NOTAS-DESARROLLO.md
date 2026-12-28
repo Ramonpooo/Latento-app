@@ -53,6 +53,15 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   El chisporroteo es solo ambiente: no avisa de nada. Las 15 recetas (5 por cantidad de detalles) las escribió Claude; **pendiente de que Ramón las revise**.
   Idea para más adelante: ocultar los ingredientes que faltan, para tener que recordarlos.
 
+- **Tu libreta** (28 dic, idea de Ramón; antes, Latendario, pero no es un calendario): actividad sugerida al inicio de la
+  sesión, junto a Laterespiración; no es un ejercicio y no lleva etiquetas de capacidades. Propone una plantilla (día,
+  semana o mes) para copiarla y llenarla en las notas, en la agenda o cuaderno que la persona ya usa, o en una libreta
+  nueva. **Tono: invitar, nunca imponer** una organización («si crees que puede ayudarte»; tomar solo lo que sirva). Para lo que ya
+  pasó hay **recuentos** breves, para no abrumarse por haber perdido el registro. La app no guarda ni pide lo escrito.
+  Plantillas redactadas por Claude a partir de las fichas de Ramón; **pendiente de que Ramón las revise**, igual que el nombre.
+  Más adelante: plan de entrenamiento personalizado con registro de los días en que se llenó la libreta y se hicieron
+  los ejercicios (necesita persistencia local).
+
 ## Lo que existe
 
 - **Publicada** (6 dic): https://ramonpooo.github.io/Latento-app/ · repo `Ramonpooo/Latento-app`, se despliega sola en cada push a `main`.
@@ -65,7 +74,8 @@ Estado al **28 de diciembre de 2026**. Para retomar el trabajo en la próxima se
   Su texto de prueba (el faro) es ahora el d1-l2 del banco. **Más adelante**: calcular el nivel lector y sugerir una velocidad/complejidad cómoda y otra retadora.
 - **00 · Lectura a tu ritmo** (6 dic, especificación de Ramón): gemelo del anterior; el lector pasa a la línea
   siguiente con un clic (o espacio). Mismas preguntas. Se mide su velocidad real en ppm.
-- **Imágenes del menú** (6 dic): Laterespiración = ondas animadas; Lectura (los dos modos) = foto de Ramón
+- **Imágenes del menú** (6 dic): Laterespiración = ondas animadas; Lectura (los dos modos) = foto de Ramón, **sustituida el 28 dic
+  por dos iconos** (`lectura-impuesta.svg`, `lectura-libre.svg`) porque rompía con el estilo; la foto ya no se usa
   (`public/imagenes/lectura.jpg`, reducida desde `TDCCP/Media/EntrenamientoLectura.png`); Latención dividida,
   sostenida, focalizada y alternante = iconos de atención propios de Latento (los mismos de la ficha del sitio).
 - **Banco de textos** (6 dic, luz verde de Ramón para que Claude los escriba): 16 historias inventadas,

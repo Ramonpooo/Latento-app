@@ -1,8 +1,8 @@
 <script lang="ts">
-  // Menú de ejercicios: Laterespiración destacada arriba, la leyenda de las capacidades
+  // Menú de ejercicios: Laterespiración y la libreta destacadas arriba, la leyenda de las capacidades
   // y una cuadrícula de cuadros debajo, cada uno con los iconos de lo que trabaja.
   import { onDestroy } from 'svelte'
-  import { RESPIRACION, EJERCICIOS, CAPACIDADES, type Ejercicio } from '../ejercicios'
+  import { RESPIRACION, LIBRETA, EJERCICIOS, CAPACIDADES, type Ejercicio } from '../ejercicios'
   import Etiquetas from '../Etiquetas.svelte'
   import Ondas from '../respiracion/Ondas.svelte'
   import { llenadoLibre } from '../respiracion/guion'
@@ -33,6 +33,16 @@
       <h2>{RESPIRACION.nombre}</h2>
       <div class="etiquetas-destacado"><Etiquetas capacidades={RESPIRACION.capacidades} nombres /></div>
       <span class="ir">Comenzar →</span>
+    </div>
+  </a>
+
+  <a class="destacado libreta" href="#/libreta">
+    <div class="imagen"><img src={LIBRETA.imagen} alt="" /></div>
+    <div class="texto">
+      <p class="sugerencia">Y si crees que puede ayudarte</p>
+      <h2>{LIBRETA.nombre}</h2>
+      <p class="resumen">Ideas de plantillas para tu día, tu semana o tu mes. Puedes integrarlas en la agenda o el cuaderno que ya usas.</p>
+      <span class="ir">Ver plantillas →</span>
     </div>
   </a>
 
@@ -85,9 +95,11 @@
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(1rem, 3vw, 2rem);
     align-items: center; padding: clamp(0.8rem, 2vw, 1.2rem);
     background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
-    margin-bottom: 2rem; transition: transform 0.2s, box-shadow 0.2s;
+    margin-bottom: 1.2rem; transition: transform 0.2s, box-shadow 0.2s;
   }
+  .destacado.libreta { margin-bottom: 2rem; }
   .destacado .imagen { aspect-ratio: 4 / 3; }
+  .resumen { margin: 0 0 1rem; line-height: 1.5; color: var(--texto-suave); }
   .imagen.ondas { background: color-mix(in srgb, var(--azul) 12%, var(--superficie)); }
   .ondas-figura { height: 96%; aspect-ratio: 1; }
   .sugerencia { margin: 0; font-size: 0.9rem; color: var(--acento); }
